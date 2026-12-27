@@ -1,0 +1,2587 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>UZUNLIKLAR OLAMI — 3-sinf Matematika Interaktiv Platformasi</title>
+<style>
+:root {
+  --blue: #2563eb;
+  --blue-light: #dbeafe;
+  --blue-dark: #1d4ed8;
+  --yellow: #f59e0b;
+  --yellow-light: #fef3c7;
+  --green: #10b981;
+  --green-light: #d1fae5;
+  --purple: #7c3aed;
+  --purple-light: #ede9fe;
+  --red: #ef4444;
+  --red-light: #fee2e2;
+  --bg: #f0f7ff;
+  --card: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --radius: 20px;
+  --shadow: 0 8px 24px rgba(37, 99, 235, 0.12);
+  --shadow-lg: 0 14px 36px rgba(37, 99, 235, 0.18);
+  --font: 'Segoe UI', 'Nunito', 'Trebuchet MS', system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body {
+  font-family: var(--font);
+  background: linear-gradient(135deg, #e0f2fe 0%, #f5f3ff 50%, #fefce8 100%);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-size: 18px;
+  line-height: 1.5;
+}
+body.demo-mode { font-size: 22px; }
+body.demo-mode .btn { padding: 16px 28px; font-size: 1.15em; }
+body.demo-mode .choice-btn { padding: 20px; font-size: 1.25em; }
+
+/* TOP BAR */
+.topbar {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 3px solid var(--blue-light);
+  padding: 10px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+}
+.brand-mini {
+  display: flex; align-items: center; gap: 10px; cursor: pointer;
+  font-weight: 900; font-size: 1.15rem; color: var(--blue-dark);
+}
+.brand-mini .logo-badge {
+  width: 42px; height: 42px; border-radius: 14px;
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; box-shadow: 0 4px 10px rgba(124,58,237,0.3);
+}
+.student-pill {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  background: var(--blue-light); padding: 6px 14px; border-radius: 999px;
+  font-weight: 700; font-size: 0.95rem;
+}
+.stat-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: #fff; padding: 4px 10px; border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+.top-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.icon-btn {
+  border: 2px solid var(--blue-light); background: #fff; color: var(--text);
+  border-radius: 14px; padding: 8px 11px; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px; font-size: 0.95rem;
+  transition: all 0.2s; min-height: 44px; min-width: 44px; justify-content: center;
+}
+.icon-btn:hover { transform: translateY(-2px); border-color: var(--blue); background: var(--blue-light); }
+.icon-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+.vol-wrap { display: flex; align-items: center; gap: 4px; background: #fff; border: 2px solid var(--blue-light); border-radius: 14px; padding: 4px 10px; }
+.vol-wrap input { width: 66px; accent-color: var(--blue); }
+
+/* MAIN CONTAINER */
+.container { max-width: 1280px; margin: 0 auto; padding: 18px 16px 60px; }
+.screen { display: none; animation: fadeIn 0.3s ease; }
+.screen.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes popIn { 0% { transform: scale(0.85); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes shake { 0%,100%{transform:translateX(0);} 25%{transform:translateX(-8px);} 75%{transform:translateX(8px);} }
+
+/* CARDS & BUTTONS */
+.card {
+  background: var(--card); border-radius: var(--radius); padding: 22px;
+  box-shadow: var(--shadow); border: 2px solid rgba(37,99,235,0.08);
+  margin-bottom: 18px;
+}
+.btn {
+  border: none; border-radius: 16px; padding: 13px 22px;
+  font-family: inherit; font-weight: 800; font-size: 1.02rem;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px; transition: all 0.2s; min-height: 50px;
+  box-shadow: 0 5px 0 rgba(0,0,0,0.14);
+}
+.btn:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,0.14); }
+.btn-primary { background: linear-gradient(135deg, #2563eb, #3b82f6); color: #fff; }
+.btn-success { background: linear-gradient(135deg, #059669, #10b981); color: #fff; }
+.btn-warning { background: linear-gradient(135deg, #d97706, #f59e0b); color: #fff; }
+.btn-purple { background: linear-gradient(135deg, #6d28d9, #8b5cf6); color: #fff; }
+.btn-danger { background: linear-gradient(135deg, #dc2626, #ef4444); color: #fff; }
+.btn-light { background: #f1f5f9; color: var(--text); box-shadow: 0 4px 0 #cbd5e1; }
+.btn-sm { padding: 8px 14px; font-size: 0.9rem; min-height: 40px; border-radius: 12px; }
+
+/* HERO HOME */
+.hero-card {
+  background: linear-gradient(135deg, #2563eb 0%, #6d28d9 60%, #7c3aed 100%);
+  color: #fff; border-radius: 28px; padding: 26px 28px;
+  display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 22px; align-items: center;
+  box-shadow: var(--shadow-lg); margin-bottom: 22px; position: relative; overflow: hidden;
+}
+.hero-card::after {
+  content: ''; position: absolute; width: 240px; height: 240px; border-radius: 50%;
+  background: rgba(255,255,255,0.08); top: -70px; right: -50px; pointer-events: none;
+}
+.hero-title { font-size: 2.4rem; font-weight: 900; letter-spacing: 0.5px; margin-bottom: 6px; text-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+.hero-motto { font-size: 1.15rem; color: #fef08a; font-weight: 800; margin-bottom: 10px; }
+.hero-desc { font-size: 1rem; opacity: 0.95; max-width: 640px; margin-bottom: 16px; }
+.mascot-box { text-align: center; animation: floatY 3.5s ease-in-out infinite; }
+.speech-bubble {
+  background: #fff; color: var(--text); padding: 10px 14px; border-radius: 16px;
+  font-weight: 700; font-size: 0.92rem; margin-top: 6px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+.student-banner {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+  background: #fff; border-radius: 20px; padding: 16px 20px; margin-bottom: 20px;
+  box-shadow: var(--shadow); border: 2px solid var(--blue-light);
+}
+.progress-track { width: 100%; height: 14px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--green), var(--blue)); border-radius: 999px; transition: width 0.5s ease; }
+
+/* MENU GRID */
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.menu-tile {
+  background: #fff; border-radius: 22px; padding: 20px; cursor: pointer;
+  border: 3px solid transparent; box-shadow: var(--shadow);
+  transition: all 0.25s; display: flex; flex-direction: column; gap: 8px;
+}
+.menu-tile:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-color: var(--blue); }
+.menu-tile .tile-icon {
+  width: 58px; height: 58px; border-radius: 18px; font-size: 1.9rem;
+  display: flex; align-items: center; justify-content: center;
+}
+.menu-tile h3 { font-size: 1.15rem; font-weight: 900; }
+.menu-tile p { font-size: 0.9rem; color: var(--muted); }
+.t-blue .tile-icon { background: var(--blue-light); color: var(--blue); }
+.t-green .tile-icon { background: var(--green-light); color: var(--green); }
+.t-yellow .tile-icon { background: var(--yellow-light); color: var(--yellow); }
+.t-purple .tile-icon { background: var(--purple-light); color: var(--purple); }
+.t-red .tile-icon { background: var(--red-light); color: var(--red); }
+
+/* SECTION HEADER */
+.section-header {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  margin-bottom: 16px;
+}
+.section-header h2 { font-size: 1.65rem; font-weight: 900; color: var(--blue-dark); display: flex; align-items: center; gap: 10px; }
+
+/* MODULES */
+.modules-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.module-card {
+  background: #fff; border-radius: 20px; padding: 18px; cursor: pointer;
+  border: 3px solid var(--blue-light); transition: all 0.2s;
+}
+.module-card:hover { transform: translateY(-4px); border-color: var(--blue); box-shadow: var(--shadow); }
+.module-card.done { border-color: var(--green); background: #f0fdf4; }
+.mod-num {
+  display: inline-block; padding: 4px 12px; border-radius: 999px;
+  background: var(--blue); color: #fff; font-weight: 800; font-size: 0.84rem; margin-bottom: 8px;
+}
+.module-card.done .mod-num { background: var(--green); }
+.step-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.step-tab {
+  padding: 9px 14px; border-radius: 14px; border: 2px solid var(--blue-light);
+  background: #fff; font-weight: 800; cursor: pointer; font-size: 0.92rem;
+}
+.step-tab.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+/* CHOICES & FEEDBACK */
+.choices-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 16px 0; }
+.choice-btn {
+  background: #fff; border: 3px solid #cbd5e1; border-radius: 18px;
+  padding: 15px 16px; font-size: 1.15rem; font-weight: 800; cursor: pointer;
+  transition: all 0.2s; min-height: 60px; color: var(--text);
+}
+.choice-btn:hover { border-color: var(--blue); background: var(--blue-light); transform: translateY(-2px); }
+.choice-btn.correct { background: var(--green-light); border-color: var(--green); color: #065f46; }
+.choice-btn.wrong { background: var(--red-light); border-color: var(--red); color: #991b1b; animation: shake 0.35s; }
+
+.feedback-box { padding: 14px 18px; border-radius: 16px; margin-top: 14px; font-weight: 700; display: none; }
+.feedback-box.show { display: block; animation: popIn 0.25s ease; }
+.feedback-box.ok { background: var(--green-light); border: 2px solid var(--green); color: #065f46; }
+.feedback-box.err { background: var(--yellow-light); border: 2px solid var(--yellow); color: #92400e; }
+
+/* VIRTUAL LAB */
+.lab-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.lab-stage {
+  background: #f8fafc; border: 3px dashed #94a3b8; border-radius: 22px;
+  padding: 18px; position: relative; min-height: 330px; overflow: hidden;
+  touch-action: none; user-select: none;
+}
+.ruler-box {
+  position: relative; margin-top: 105px; background: linear-gradient(180deg, #fef08a, #fde047);
+  border: 3px solid #ca8a04; border-radius: 10px; height: 88px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+}
+.draggable-obj {
+  position: absolute; cursor: grab; padding: 6px 10px; border-radius: 12px;
+  border: 2px solid #1e293b; box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+  touch-action: none; z-index: 10; transition: box-shadow 0.2s;
+}
+.draggable-obj:active { cursor: grabbing; box-shadow: 0 10px 24px rgba(37,99,235,0.3); }
+
+/* STAIRCASE */
+.staircase { display: flex; align-items: flex-end; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 16px 8px; }
+.stair-step {
+  width: 115px; border-radius: 16px 16px 6px 6px; padding: 12px 8px;
+  color: #fff; font-weight: 900; text-align: center; cursor: pointer;
+  transition: transform 0.2s; box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+}
+.stair-step:hover { transform: scale(1.05); }
+.stair-step.active-step { outline: 4px solid #facc15; transform: scale(1.07); }
+
+/* GAMES */
+.games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.game-card {
+  background: #fff; border-radius: 20px; padding: 18px; border: 3px solid var(--purple-light);
+  cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; justify-content: space-between;
+}
+.game-card:hover { transform: translateY(-5px); border-color: var(--purple); box-shadow: var(--shadow); }
+.game-badge { display: inline-block; font-size: 0.8rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: var(--purple-light); color: var(--purple); }
+
+.memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 700px; margin: 14px auto; }
+.mem-card {
+  background: linear-gradient(135deg, var(--blue), var(--purple)); color: #fff;
+  border-radius: 16px; min-height: 84px; display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 1.1rem; cursor: pointer; transition: all 0.25s;
+  border: 3px solid transparent; padding: 8px; text-align: center;
+}
+.mem-card.flipped { background: #fff; color: var(--text); border-color: var(--blue); }
+.mem-card.matched { background: var(--green-light); color: #065f46; border-color: var(--green); cursor: default; }
+
+.race-track {
+  background: #334155; border-radius: 18px; padding: 16px 18px; position: relative;
+  border: 4px solid #cbd5e1; margin: 12px 0; overflow: hidden;
+}
+.race-lane { border-bottom: 3px dashed #facc15; padding: 10px 0; position: relative; height: 52px; }
+.race-car { position: absolute; left: 0%; transition: left 0.5s ease; font-size: 1.9rem; top: 4px; }
+.finish-flag { position: absolute; right: 12px; top: 12px; font-size: 1.9rem; }
+
+.box-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 12px; margin: 14px 0; }
+.mystery-box {
+  background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff;
+  border-radius: 18px; padding: 22px 10px; text-align: center; font-weight: 900;
+  font-size: 1.3rem; cursor: pointer; box-shadow: 0 6px 0 #c2410c; transition: all 0.2s;
+}
+.mystery-box:hover { transform: translateY(-4px); }
+.mystery-box.opened { background: #e2e8f0; color: #64748b; box-shadow: none; cursor: default; }
+
+.sort-pool, .sort-target {
+  display: flex; gap: 10px; flex-wrap: wrap; min-height: 70px;
+  padding: 12px; border-radius: 16px; border: 3px dashed #94a3b8; background: #f8fafc; margin: 10px 0;
+}
+.sort-item {
+  background: #fff; border: 3px solid var(--blue); border-radius: 14px;
+  padding: 10px 16px; font-weight: 900; font-size: 1.1rem; cursor: pointer;
+}
+.sort-item:hover { background: var(--blue-light); }
+
+/* TEAM MODE */
+.teams-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 16px; }
+.team-box { border-radius: 18px; padding: 14px; color: #fff; text-align: center; box-shadow: var(--shadow); transition: transform 0.25s; }
+.team-box.active-turn { transform: scale(1.04); outline: 5px solid #facc15; }
+.team-score { font-size: 2.2rem; font-weight: 900; }
+
+/* TABLES, CHARTS & MEDALS */
+.data-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.94rem; }
+.data-table th, .data-table td { border: 1px solid #cbd5e1; padding: 9px 11px; text-align: left; }
+.data-table th { background: var(--blue-light); color: var(--blue-dark); font-weight: 800; }
+.bar-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+.bar-label { width: 165px; font-weight: 700; font-size: 0.9rem; }
+.bar-bg { flex: 1; height: 22px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+.bar-val { height: 100%; border-radius: 999px; color: #fff; font-size: 0.8rem; font-weight: 800; display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; transition: width 0.5s; }
+
+.medals-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 12px; }
+.medal-card {
+  background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 18px;
+  padding: 14px; text-align: center; opacity: 0.5; filter: grayscale(1);
+}
+.medal-card.earned { opacity: 1; filter: none; background: #fefce8; border-color: var(--yellow); box-shadow: 0 6px 16px rgba(245,158,11,0.2); }
+.medal-icon { font-size: 2.4rem; margin-bottom: 6px; }
+
+.input-lg {
+  border: 3px solid #cbd5e1; border-radius: 14px; padding: 10px 14px;
+  font-size: 1.08rem; font-weight: 700; font-family: inherit; outline: none;
+}
+.input-lg:focus { border-color: var(--blue); }
+
+/* MODALS & TOAST */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(15,23,42,0.6); z-index: 999;
+  display: none; align-items: center; justify-content: center; padding: 16px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-card {
+  background: #fff; border-radius: 24px; max-width: 560px; width: 100%;
+  padding: 24px; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-lg);
+  animation: popIn 0.2s ease;
+}
+.toast-msg {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  background: #1e293b; color: #fff; padding: 14px 24px; border-radius: 16px;
+  font-weight: 800; z-index: 1200; box-shadow: 0 10px 28px rgba(0,0,0,0.25);
+  display: none; text-align: center; max-width: 90vw;
+}
+.toast-msg.show { display: block; animation: popIn 0.25s ease; }
+
+.confetti-piece {
+  position: fixed; width: 12px; height: 12px; top: -20px; z-index: 1000;
+  pointer-events: none; animation: fall 2.6s linear forwards;
+}
+@keyframes fall { to { transform: translateY(105vh) rotate(720deg); opacity: 0; } }
+
+/* TASAVVUR OLAMI (VISUALIZATION STUDIO) */
+.imagine-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.grid-paper {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(37, 99, 235, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.16) 1px, transparent 1px);
+  background-size: 28px 28px;
+  border: 3px solid #93c5fd;
+  border-radius: 18px;
+  padding: 20px;
+}
+.zoom-stage {
+  border-radius: 20px; padding: 20px; min-height: 290px;
+  border: 3px solid var(--blue-light); background: #f8fafc;
+  position: relative; overflow-x: auto;
+}
+.zoom-controls {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  background: #fff; padding: 14px; border-radius: 16px;
+  border: 2px solid var(--blue-light); margin-bottom: 14px;
+}
+.unit-blocks-wrap {
+  display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: center;
+  min-height: 110px; padding: 18px; background: #f8fafc;
+  border: 3px dashed #94a3b8; border-radius: 18px; margin: 14px 0;
+}
+.unit-block-item {
+  border-radius: 10px; color: #fff; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  animation: popIn 0.25s ease; box-shadow: 0 4px 10px rgba(0,0,0,0.14);
+}
+.merged-banner {
+  width: 100%; padding: 18px; border-radius: 16px; color: #fff;
+  font-weight: 900; font-size: 1.35rem; text-align: center;
+  animation: popIn 0.35s ease; box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+}
+.body-layout {
+  display: grid; grid-template-columns: 320px 1fr; gap: 20px; align-items: center;
+}
+.hotspot-dot {
+  cursor: pointer; transition: transform 0.2s;
+}
+.hotspot-dot:hover { transform: scale(1.18); }
+.compare-stage {
+  display: flex; align-items: flex-end; justify-content: space-around; gap: 24px;
+  min-height: 270px; padding: 24px 16px 14px; background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 85%, #e2e8f0 85%);
+  border-radius: 20px; border: 3px solid var(--blue-light); margin: 16px 0;
+}
+.compare-col {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end; flex: 1;
+}
+.compare-bar {
+  width: 78px; max-width: 100%; border-radius: 14px 14px 4px 4px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 900; font-size: 1.8rem;
+  transition: height 0.45s ease; box-shadow: 0 6px 16px rgba(0,0,0,0.16);
+}
+.km-track {
+  background: #1e293b; border-radius: 16px; padding: 14px 16px; color: #fff; margin-top: 14px;
+}
+.km-lane {
+  position: relative; height: 40px; border-bottom: 1px dashed rgba(255,255,255,0.25);
+  display: flex; align-items: center;
+}
+.km-runner {
+  position: absolute; left: 0%; font-size: 1.5rem; transition: left 0.1s linear;
+}
+@media (max-width: 820px) {
+  .body-layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 820px) {
+  .hero-card { grid-template-columns: 1fr; text-align: center; padding: 20px; }
+  .hero-title { font-size: 1.9rem; }
+  .memory-grid { grid-template-columns: repeat(3, 1fr); }
+  .bar-label { width: 115px; }
+}
+@media print {
+  .topbar, .no-print { display: none !important; }
+  body { background: #fff; }
+  .card { box-shadow: none; border: 1px solid #ccc; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP NAVIGATION BAR -->
+<header class="topbar no-print">
+  <div class="brand-mini" onclick="navigate('home')" title="Bosh sahifaga qaytish">
+    <div class="logo-badge">📏</div>
+    <div>
+      <div>UZUNLIKLAR OLAMI</div>
+      <div style="font-size:0.72rem;color:var(--muted);font-weight:700;">3-sinf matematika</div>
+    </div>
+  </div>
+
+  <div class="student-pill">
+    <span>🧑‍🎓 <strong id="topName">O‘quvchi</strong></span>
+    <span class="stat-chip">🏆 <span id="topScore">0</span></span>
+    <span class="stat-chip">⭐ <span id="topStars">0</span></span>
+    <span class="stat-chip">🏅 <span id="topMedals">0</span></span>
+  </div>
+
+  <div class="top-controls">
+    <button class="icon-btn" onclick="navigate('home')" title="Bosh sahifa">🏠</button>
+    <button class="icon-btn" id="btnVoice" onclick="toggleVoice()" title="Ovozli o‘qish">🗣️</button>
+    <button class="icon-btn active" id="btnSfx" onclick="toggleSfx()" title="Ovoz effektlari">🔊</button>
+    <button class="icon-btn" id="btnMusic" onclick="toggleMusic()" title="Musiqa">🎵</button>
+    <div class="vol-wrap" title="Ovoz balandligi">
+      <span>🔉</span>
+      <input type="range" id="volRange" min="0" max="1" step="0.1" value="0.5" oninput="setVolume(this.value)">
+    </div>
+    <button class="icon-btn" id="btnDemo" onclick="toggleDemoMode()" title="Interaktiv doska rejimi (katta shrift)">🖥️</button>
+    <button class="icon-btn" onclick="toggleFullscreen()" title="To‘liq ekran">⛶</button>
+    <button class="icon-btn" onclick="openHelpModal()" title="Ko‘rsatmalar">❓</button>
+  </div>
+</header>
+
+<main class="container">
+  <!-- 1. HOME SCREEN -->
+  <section id="screen-home" class="screen active">
+    <div class="hero-card">
+      <div>
+        <div class="hero-title">📏 UZUNLIKLAR OLAMI</div>
+        <div class="hero-motto">«O‘lcha, taqqosla, hisobla va bilimlar olamida g‘olib bo‘l!»</div>
+        <p class="hero-desc">
+          3-sinf o‘quvchilari uchun uzunlik o‘lchov birliklari (mm, cm, dm, m, km) ni virtual chizg‘ich, 10 ta qiziqarli modul, 12 ta interaktiv o‘yin va jamoaviy musobaqalar orqali o‘rgatuvchi raqamli ta’lim platformasi!
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <button class="btn btn-warning" onclick="navigate('imagine')" style="font-size:1.12rem;">👁️ TASAVVUR OLAMI</button>
+          <button class="btn btn-success" onclick="navigate('games')">🚀 O‘YINNI BOSHLASH</button>
+          <button class="btn btn-light" onclick="navigate('modules')">📚 BILIMLAR OLAMI</button>
+        </div>
+      </div>
+      <div class="mascot-box">
+        <svg width="150" height="150" viewBox="0 0 180 180" aria-label="O‘lchovjon qahramoni">
+          <circle cx="90" cy="90" r="82" fill="rgba(255,255,255,0.18)"/>
+          <rect x="48" y="42" width="84" height="74" rx="22" fill="#fef08a" stroke="#fff" stroke-width="5"/>
+          <rect x="62" y="58" width="56" height="34" rx="12" fill="#1e293b"/>
+          <circle cx="76" cy="75" r="7" fill="#38bdf8"/>
+          <circle cx="104" cy="75" r="7" fill="#38bdf8"/>
+          <circle cx="78" cy="73" r="2.5" fill="#fff"/>
+          <circle cx="106" cy="73" r="2.5" fill="#fff"/>
+          <path d="M74 100 Q90 112 106 100" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
+          <line x1="90" y1="42" x2="90" y2="24" stroke="#fff" stroke-width="5"/>
+          <circle cx="90" cy="20" r="8" fill="#10b981" stroke="#fff" stroke-width="3"/>
+          <rect x="28" y="122" width="124" height="24" rx="6" fill="#f59e0b" stroke="#fff" stroke-width="3"/>
+          <g stroke="#fff" stroke-width="2">
+            <line x1="42" y1="122" x2="42" y2="134"/><line x1="56" y1="122" x2="56" y2="130"/>
+            <line x1="70" y1="122" x2="70" y2="134"/><line x1="84" y1="122" x2="84" y2="130"/>
+            <line x1="98" y1="122" x2="98" y2="134"/><line x1="112" y1="122" x2="112" y2="130"/>
+            <line x1="126" y1="122" x2="126" y2="134"/><line x1="140" y1="122" x2="140" y2="130"/>
+          </g>
+        </svg>
+        <div class="speech-bubble">Salom! Men O‘lchovjonman! Bugun nimalarni o‘lchaymiz?</div>
+      </div>
+    </div>
+
+    <!-- STUDENT STATUS BANNER -->
+    <div class="student-banner">
+      <div style="flex:1;min-width:240px;">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span style="font-size:1.25rem;font-weight:900;">🧑‍🎓 <span id="homeStudentName">O‘quvchi</span></span>
+          <span class="game-badge" id="homeRank">Boshlang‘ich tadqiqotchi</span>
+          <button class="btn btn-sm btn-light" onclick="openNameModal()">✏️ Ismni o‘zgartirish</button>
+        </div>
+        <div style="font-size:0.9rem;color:var(--muted);margin-top:4px;">
+          O‘zlashtirish darajasi: <strong id="homeProgressPct">0%</strong> (10 ta moduldan <strong id="homeModsDone">0</strong> tasi bajarildi)
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="homeProgressBar" style="width:0%"></div></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <div class="stat-chip" style="padding:9px 14px;font-size:1.02rem;">🏆 Ball: <strong id="homeScore">0</strong></div>
+        <div class="stat-chip" style="padding:9px 14px;font-size:1.02rem;">⭐ Yulduz: <strong id="homeStars">0</strong></div>
+        <div class="stat-chip" style="padding:9px 14px;font-size:1.02rem;">🏅 Medal: <strong id="homeMedals">0</strong>/7</div>
+      </div>
+    </div>
+
+    <!-- MAIN MENU TILES -->
+    <div class="menu-grid">
+      <div class="menu-tile t-purple" onclick="navigate('imagine')" style="border-color:var(--purple);background:linear-gradient(135deg,#ffffff 0%,#f5f3ff 100%);">
+        <div class="tile-icon">👁️</div>
+        <h3>TASAVVUR OLAMI ⭐</h3>
+        <p>Sehrli lupa (Zoom), birliklar qanday hosil bo‘lishi, tana chizg‘ichi, yonma-yon taqqoslash va ko‘z bilan chamalash!</p>
+      </div>
+      <div class="menu-tile t-blue" onclick="navigate('modules')">
+        <div class="tile-icon">📚</div>
+        <h3>BILIMLAR OLAMI</h3>
+        <p>10 ta to‘liq o‘quv moduli: mm, cm, dm, m, km, taqqoslash, aylantirish, amallar va masalalar.</p>
+      </div>
+      <div class="menu-tile t-green" onclick="navigate('lab')">
+        <div class="tile-icon">🔬</div>
+        <h3>INTERAKTIV LABORATORIYA</h3>
+        <p>Virtual chizg‘ich, detsimetr tasmasi, 1 m ruletka, km xaritasi va birliklar zinapoyasi.</p>
+      </div>
+      <div class="menu-tile t-purple" onclick="navigate('games')">
+        <div class="tile-icon">🎮</div>
+        <h3>O‘YINLAR (12 TA)</h3>
+        <p>Poyga, xatoni top, sehrli zinapoya, juftini top, konstruktor, sirli quti va boshqa o‘yinlar.</p>
+      </div>
+      <div class="menu-tile t-yellow" onclick="navigate('practice')">
+        <div class="tile-icon">🧠</div>
+        <h3>MUSTAHKAMLASH</h3>
+        <p>Intellektual moslashuvchan mashqlar generatori: Oson, O‘rta va Murakkab darajalar.</p>
+      </div>
+      <div class="menu-tile t-red" onclick="navigate('exam')">
+        <div class="tile-icon">📝</div>
+        <h3>BILIMLAR SINOVI</h3>
+        <p>Barcha mavzular bo‘yicha yakuniy test, avtomatik baholash va individual tavsiyalar.</p>
+      </div>
+      <div class="menu-tile t-green" onclick="navigate('team')">
+        <div class="tile-icon">🤝</div>
+        <h3>JAMOAVIY MUSOBAQA</h3>
+        <p>Interaktiv doskada 2 yoki 3 jamoa o‘rtasida qiziqarli sinf bellashuvi!</p>
+      </div>
+      <div class="menu-tile t-yellow" onclick="navigate('results')">
+        <div class="tile-icon">🏅</div>
+        <h3>NATIJALARIM</h3>
+        <p>Yulduzchalar, 7 ta medal, kuchli va zaif mavzularning o‘zlashtirish xaritasi.</p>
+      </div>
+      <div class="menu-tile t-blue" onclick="navigate('teacher')">
+        <div class="tile-icon">👩‍🏫</div>
+        <h3>O‘QITUVCHI PANELI</h3>
+        <p>O‘quvchilar ro‘yxati, diagrammalar, sozlamalar, chop etish va CSV/JSON eksport.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. MODULES -->
+  <section id="screen-modules" class="screen">
+    <div class="section-header">
+      <h2>📚 BILIMLAR OLAMI — 10 ta o‘quv moduli</h2>
+      <button class="btn btn-light btn-sm" onclick="navigate('home')">⬅️ Bosh sahifa</button>
+    </div>
+    <div id="modulesListView" class="modules-grid"></div>
+    <div id="moduleDetailView" style="display:none;"></div>
+  </section>
+
+  <!-- 3. VIRTUAL LAB -->
+  <section id="screen-lab" class="screen">
+    <div class="section-header">
+      <h2>🔬 INTERAKTIV VIRTUAL LABORATORIYA</h2>
+      <button class="btn btn-light btn-sm" onclick="navigate('home')">⬅️ Bosh sahifa</button>
+    </div>
+    <div class="card" style="padding:12px 18px;background:#fef3c7;border-color:#f59e0b;">
+      ℹ️ <strong>Eslatma:</strong> Ekrandagi chizg‘ich va o‘lchovlar <strong>virtual (ko‘rgazmali)</strong> o‘lchovlardir. Turli ekran o‘lchamlariga ko‘ra haqiqiy fizik santimetrdan farq qilishi mumkin.
+    </div>
+    <div class="lab-tabs">
+      <button class="btn btn-primary btn-sm" id="labTabRuler" onclick="switchLab('ruler')">📏 Chizg‘ich (mm / cm)</button>
+      <button class="btn btn-light btn-sm" id="labTabTape" onclick="switchLab('tape')">📐 Detsimetr va Metr ruletkasi</button>
+      <button class="btn btn-light btn-sm" id="labTabMap" onclick="switchLab('map')">🗺️ Kilometr xaritasi</button>
+      <button class="btn btn-light btn-sm" id="labTabStairs" onclick="switchLab('stairs')">🪜 Birliklar zinapoyasi</button>
+    </div>
+    <div id="labContent" class="card"></div>
+  </section>
+
+  <!-- 4. GAMES -->
+  <section id="screen-games" class="screen">
+    <div class="section-header">
+      <h2>🎮 INTERAKTIV O‘YINLAR (12 ta mustaqil o‘yin)</h2>
+      <button class="btn btn-light btn-sm" onclick="navigate('home')">⬅️ Bosh sahifa</button>
+    </div>
+    <div id="gamesHubView" class="games-grid"></div>
+    <div id="gamePlayView" style="display:none;"></div>
+  </section>
+
+  <!-- 5. PRACTICE -->
+  <section id="screen-practice" class="screen">
+    <div class="section-header">
+      <h2>🧠 MUSTAHKAMLASH — Moslashuvchan mashqlar</h2>
+      <button class="btn btn-light btn-sm" onclick="navigate('home')">⬅️ Bosh sahifa</button>
+    </div>
+    <div id="practiceContainer" class="card"></div>
+  </section>
+
+  <!-- 6. EXAM -->
+  <section id="screen-exam" class="screen">
+    <div class="section-header">
+      <h2>📝 BILIMLAR SINOVI (10-MODUL: Yakuniy test)</h2>
+      <button class="btn btn-light btn-sm" onclick="navigate('home')">⬅️ Bosh sahifa</button>
+    </div>
+    <div id="examContainer" class="card"></div>
+  </section>
+
+  <!-- 7. TEAM MODE -->
+  <section id="screen-team" class="screen">
+    <div class="section-header">
+      <h2>🤝 JAMOAVIY MUSOBAQA REJIMI</h2>
+      <button class="btn btn-light btn-sm" onclick="navigate('home')">⬅️ Bosh sahifa</button>
+    </div>
+    <div id="teamContainer" class="card"></div>
+  </section>
+
+  <!-- 8. RESULTS -->
+  <section id="screen-results" class="screen">
+    <div class="section-header">
+      <h2>🏅 NATIJALARIM VA O‘ZLASHTIRISH XARITASI</h2>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-primary btn-sm no-print" onclick="window.print()">🖨️ Chop etish</button>
+        <button class="btn btn-light btn-sm no-print" onclick="navigate('home')">⬅️ Bosh sahifa</button>
+      </div>
+    </div>
+    <div id="resultsContainer"></div>
+  </section>
+
+  <!-- 9. TEACHER PANEL -->
+  <section id="screen-teacher" class="screen">
+    <div class="section-header">
+      <h2>👩‍🏫 O‘QITUVCHI BOSHQARUV PANELI</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-success btn-sm no-print" onclick="exportCSV()">📥 CSV eksport</button>
+        <button class="btn btn-purple btn-sm no-print" onclick="exportJSON()">📥 JSON eksport</button>
+        <button class="btn btn-primary btn-sm no-print" onclick="window.print()">🖨️ Chop etish</button>
+        <button class="btn btn-light btn-sm no-print" onclick="navigate('home')">⬅️ Bosh sahifa</button>
+      </div>
+    </div>
+    <div id="teacherContainer"></div>
+  </section>
+
+  <!-- 10. TASAVVUR OLAMI (VISUALIZATION STUDIO) -->
+  <section id="screen-imagine" class="screen">
+    <div class="section-header">
+      <h2>👁️ TASAVVUR OLAMI — Uzunliklarni jonli his qil!</h2>
+      <button class="btn btn-light btn-sm" onclick="navigate('home')">⬅️ Bosh sahifa</button>
+    </div>
+    <div class="imagine-tabs">
+      <button class="btn btn-purple btn-sm" id="imTabZoom" onclick="switchImagineTab('zoom')">🔎 1. Sehrli Lupa (Zoom)</button>
+      <button class="btn btn-light btn-sm" id="imTabBuild" onclick="switchImagineTab('build')">🧱 2. Birlik qanday hosil bo‘ladi?</button>
+      <button class="btn btn-light btn-sm" id="imTabBody" onclick="switchImagineTab('body')">🧒 3. Mening tana chizg‘ichim</button>
+      <button class="btn btn-light btn-sm" id="imTabCompare" onclick="switchImagineTab('compare')">⚖️ 4. Yonma-yon taqqoslash</button>
+      <button class="btn btn-light btn-sm" id="imTabGuess" onclick="switchImagineTab('guess')">🎯 5. Ko‘z bilan chamala!</button>
+    </div>
+    <div id="imagineContent" class="card"></div>
+  </section>
+</main>
+
+<!-- CUSTOM MODALS (No native alert/confirm/prompt) -->
+<div class="modal-backdrop" id="helpModal" onclick="if(event.target===this)closeModal('helpModal')">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <h3>❓ Platformadan foydalanish ko‘rsatmasi</h3>
+      <button class="btn btn-sm btn-light" onclick="closeModal('helpModal')">✖️</button>
+    </div>
+    <ul style="padding-left:20px;display:flex;flex-direction:column;gap:8px;">
+      <li><strong>Bilimlar olami:</strong> 10 ta modulni ketma-ket o‘rganing. Har bir modulda kirish, tushuntirish, hayotiy misol va tekshirish mashqi bor.</li>
+      <li><strong>Interaktiv laboratoriya:</strong> Predmetlarni sichqoncha yoki barmoq bilan sudrab chizg‘ichning 0 nuqtasiga qo‘ying va uzunligini o‘lchang.</li>
+      <li><strong>12 ta o‘yin:</strong> Har safar yangi tasodifiy misollar beriladi. Xato qilsangiz, tushuntirishni diqqat bilan o‘qing!</li>
+      <li><strong>Interaktiv doska uchun:</strong> Yuqoridagi 🖥️ (katta shrift) va ⛶ (to‘liq ekran) tugmalaridan foydalaning.</li>
+      <li><strong>Ovozli yordam:</strong> 🗣️ tugmasini yoqsangiz, brauzer imkoniyatiga qarab savollar ovoz bilan o‘qiladi.</li>
+      <li><strong>O‘qituvchi paneli:</strong> Sinf o‘quvchilarini qo‘shish, natijalarni kuzatish, qiyinlik darajasini sozlash va CSV/JSON eksport qilish mumkin.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="nameModal" onclick="if(event.target===this)closeModal('nameModal')">
+  <div class="modal-card">
+    <h3 style="margin-bottom:12px;">✏️ O‘quvchi ismini o‘zgartirish</h3>
+    <input id="editNameInput" class="input-lg" style="width:100%;margin-bottom:14px;" placeholder="Ismingizni kiriting...">
+    <div style="display:flex;gap:10px;justify-content:flex-end;">
+      <button class="btn btn-sm btn-light" onclick="closeModal('nameModal')">Bekor qilish</button>
+      <button class="btn btn-sm btn-success" onclick="saveEditedName()">💾 Saqlash</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="confirmModal" onclick="if(event.target===this)closeModal('confirmModal')">
+  <div class="modal-card">
+    <h3 style="margin-bottom:10px;">⚠️ Tasdiqlash</h3>
+    <p id="confirmModalText" style="margin-bottom:18px;color:var(--muted);"></p>
+    <div style="display:flex;gap:10px;justify-content:flex-end;">
+      <button class="btn btn-sm btn-light" onclick="closeModal('confirmModal')">Bekor qilish</button>
+      <button class="btn btn-sm btn-danger" id="confirmModalOk">Ha, tasdiqlayman</button>
+    </div>
+  </div>
+</div>
+
+<div id="toastMsg" class="toast-msg"></div>
+
+<script>
+/* =========================================================================
+   UZUNLIKLAR OLAMI — CORE ENGINE, AUDIO, STORAGE, MATH & GENERATOR
+   ========================================================================= */
+const STORAGE_KEY = 'uzunliklar_olami_v2';
+const UNIT_MM = { mm: 1, cm: 10, dm: 100, m: 1000, km: 1000000 };
+const UNIT_NAMES = { mm: 'millimetr', cm: 'santimetr', dm: 'detsimetr', m: 'metr', km: 'kilometr' };
+const TOPIC_NAMES = {
+  uzunlik: 'Uzunlik tushunchasi', mm_cm: 'Millimetr va Santimetr', dm: 'Detsimetr',
+  m: 'Metr', km: 'Kilometr', taqqoslash: 'Uzunliklarni taqqoslash',
+  aylantirish: 'Birliklarni aylantirish', amallar: 'Uzunliklar ustida amallar', masalalar: 'Hayotiy masalalar'
+};
+
+const MEDALS = [
+  { id: 'mm', name: 'Millimetr bilimdoni', icon: '🔎', desc: 'mm va cm bo‘yicha kamida 5 ta to‘g‘ri javob' },
+  { id: 'cm', name: 'Santimetr ustasi', icon: '📏', desc: 'Laboratoriya yoki O‘lchovchi bolada 3+ o‘lchash' },
+  { id: 'dm', name: 'Detsimetr qahramoni', icon: '📐', desc: '3-modulni yoki dm mashqlarini bajarish' },
+  { id: 'm', name: 'Metr ustasi', icon: '🚪', desc: 'Metr va taqqoslash bo‘yicha 5+ to‘g‘ri javob' },
+  { id: 'km', name: 'Kilometr sayohatchisi', icon: '🗺️', desc: 'Kilometr moduli yoki Poyezd masofasini o‘ynash' },
+  { id: 'detektiv', name: 'Matematik detektiv', icon: '🕵️', desc: 'Xatoni top yoki Masalalar detektivida g‘alaba' },
+  { id: 'chempion', name: 'Uzunliklar chempioni', icon: '🏆', desc: 'Yakuniy sinovda 90%+ yoki 300+ ball to‘plash' }
+];
+
+function createEmptyStudent(name = 'Azizbek', klass = '3-A') {
+  return {
+    id: 'st_' + Date.now() + '_' + Math.floor(Math.random()*1000),
+    name, klass, score: 0, stars: 0, streak: 0, bestScore: 0,
+    correct: 0, wrong: 0, timeSec: 0,
+    completedModules: [], medals: [], gamesPlayed: {},
+    topics: {
+      uzunlik: { ok: 0, err: 0 }, mm_cm: { ok: 0, err: 0 }, dm: { ok: 0, err: 0 },
+      m: { ok: 0, err: 0 }, km: { ok: 0, err: 0 }, taqqoslash: { ok: 0, err: 0 },
+      aylantirish: { ok: 0, err: 0 }, amallar: { ok: 0, err: 0 }, masalalar: { ok: 0, err: 0 }
+    },
+    examHistory: []
+  };
+}
+
+let state = {
+  activeStudentId: null, students: [],
+  settings: { sfx: true, music: false, voice: false, volume: 0.5, questionCount: 10, difficulty: 'oson' }
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.students) && parsed.students.length > 0) {
+        state = parsed;
+        if (!state.students.find(s => s.id === state.activeStudentId)) state.activeStudentId = state.students[0].id;
+        return;
+      }
+    }
+  } catch (e) {}
+  const def = createEmptyStudent('Azizbek', '3-A');
+  state.students = [def];
+  state.activeStudentId = def.id;
+  saveState();
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  updateTopUI();
+}
+
+function currentStudent() {
+  return state.students.find(s => s.id === state.activeStudentId) || state.students[0];
+}
+
+setInterval(() => {
+  const st = currentStudent();
+  if (st && document.visibilityState === 'visible') {
+    st.timeSec = (st.timeSec || 0) + 1;
+    if (st.timeSec % 15 === 0) saveState();
+  }
+}, 1000);
+
+/* --- UI MODALS & TOAST --- */
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById('toastMsg');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+}
+function openHelpModal() { document.getElementById('helpModal').classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function openNameModal() {
+  document.getElementById('editNameInput').value = currentStudent().name;
+  document.getElementById('nameModal').classList.add('open');
+}
+function saveEditedName() {
+  const v = document.getElementById('editNameInput').value.trim();
+  if (!v) return showToast('Iltimos, ism kiriting!');
+  currentStudent().name = v;
+  saveState();
+  closeModal('nameModal');
+  showToast('Ism saqlandi: ' + v);
+}
+function openConfirmModal(text, onConfirm) {
+  document.getElementById('confirmModalText').textContent = text;
+  const okBtn = document.getElementById('confirmModalOk');
+  okBtn.onclick = () => { closeModal('confirmModal'); onConfirm(); };
+  document.getElementById('confirmModal').classList.add('open');
+}
+
+/* --- AUDIO ENGINE (OFFLINE WEB AUDIO API) --- */
+let audioCtx = null, musicInterval = null;
+function initAudio() {
+  if (!audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) audioCtx = new AC();
+  }
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+}
+function playTone(freq, dur = 0.16, type = 'sine', delay = 0) {
+  if (!state.settings.sfx) return;
+  try {
+    initAudio();
+    if (!audioCtx) return;
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+    gain.gain.setValueAtTime(state.settings.volume * 0.24, audioCtx.currentTime + delay);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + dur);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(audioCtx.currentTime + delay);
+    osc.stop(audioCtx.currentTime + delay + dur);
+  } catch (e) {}
+}
+function playCorrectSound() { playTone(523.25,0.12,'triangle',0); playTone(659.25,0.12,'triangle',0.1); playTone(783.99,0.22,'triangle',0.2); }
+function playWrongSound() { playTone(280,0.18,'sine',0); playTone(230,0.22,'sine',0.15); }
+function playWinSound() { [523,659,784,1046].forEach((f,i)=>playTone(f,0.2,'triangle',i*0.12)); launchConfetti(); }
+
+function toggleSfx() {
+  state.settings.sfx = !state.settings.sfx;
+  document.getElementById('btnSfx').classList.toggle('active', state.settings.sfx);
+  saveState();
+}
+function toggleMusic() {
+  state.settings.music = !state.settings.music;
+  document.getElementById('btnMusic').classList.toggle('active', state.settings.music);
+  if (state.settings.music) {
+    const notes = [261.6, 329.6, 392.0, 329.6, 293.7, 349.2, 440.0, 392.0];
+    let idx = 0;
+    musicInterval = setInterval(() => {
+      if (!state.settings.music) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+        osc.type = 'sine'; osc.frequency.value = notes[idx % notes.length];
+        g.gain.setValueAtTime(state.settings.volume * 0.05, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.45);
+        osc.connect(g); g.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + 0.46); idx++;
+      } catch(e) {}
+    }, 550);
+  } else { clearInterval(musicInterval); }
+  saveState();
+}
+function toggleVoice() {
+  state.settings.voice = !state.settings.voice;
+  document.getElementById('btnVoice').classList.toggle('active', state.settings.voice);
+  saveState();
+  if (state.settings.voice) speakText('Ovozli yordam yoqildi');
+}
+function setVolume(v) { state.settings.volume = parseFloat(v); saveState(); }
+function speakText(text) {
+  if (!('speechSynthesis' in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    const uz = window.speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith('uz'));
+    if (uz) u.voice = uz;
+    u.lang = uz ? uz.lang : 'uz-UZ'; u.volume = state.settings.volume; u.rate = 0.95;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function autoSpeak(text) { if (state.settings.voice) speakText(text); }
+function toggleDemoMode() {
+  document.body.classList.toggle('demo-mode');
+  document.getElementById('btnDemo').classList.toggle('active', document.body.classList.contains('demo-mode'));
+}
+function toggleFullscreen() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(()=>{});
+  else document.exitFullscreen?.().catch(()=>{});
+}
+function launchConfetti() {
+  const colors = ['#2563eb','#10b981','#f59e0b','#7c3aed','#ef4444','#ec4899'];
+  for (let i = 0; i < 36; i++) {
+    const d = document.createElement('div');
+    d.className = 'confetti-piece';
+    d.style.left = Math.random() * 100 + 'vw';
+    d.style.background = colors[i % colors.length];
+    d.style.animationDuration = (1.8 + Math.random() * 1.3) + 's';
+    d.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    document.body.appendChild(d);
+    setTimeout(() => d.remove(), 3100);
+  }
+}
+
+/* --- SCORING & MEDALS --- */
+function recordAnswer(topic, isCorrect, pts = 10) {
+  const st = currentStudent();
+  if (!st.topics[topic]) st.topics[topic] = { ok: 0, err: 0 };
+  if (isCorrect) {
+    st.correct++; st.streak++;
+    st.score += pts + (st.streak >= 3 ? 5 : 0);
+    st.stars += 1; st.topics[topic].ok++;
+    if (st.score > st.bestScore) st.bestScore = st.score;
+    playCorrectSound();
+  } else {
+    st.wrong++; st.streak = 0; st.topics[topic].err++;
+    playWrongSound();
+  }
+  checkMedals(st); saveState();
+}
+function awardMedal(st, id) {
+  if (!st.medals.includes(id)) {
+    st.medals.push(id);
+    const m = MEDALS.find(x => x.id === id);
+    if (m) showToast(`🏅 Yangi medal: «${m.name}»!`);
+    playWinSound();
+  }
+}
+function checkMedals(st) {
+  if ((st.topics.mm_cm?.ok || 0) >= 5) awardMedal(st, 'mm');
+  if ((st.gamesPlayed['olchovchi'] || 0) >= 1 || (st.gamesPlayed['lab_measure'] || 0) >= 3) awardMedal(st, 'cm');
+  if (st.completedModules.includes(3) || (st.topics.dm?.ok || 0) >= 4) awardMedal(st, 'dm');
+  if ((st.topics.m?.ok || 0) + (st.topics.taqqoslash?.ok || 0) >= 5) awardMedal(st, 'm');
+  if (st.completedModules.includes(5) || (st.gamesPlayed['poyezd'] || 0) >= 1) awardMedal(st, 'km');
+  if ((st.gamesPlayed['xatoni_top'] || 0) >= 1 || (st.gamesPlayed['detektiv'] || 0) >= 1) awardMedal(st, 'detektiv');
+  if (st.score >= 300 || st.examHistory.some(e => e.pct >= 90)) awardMedal(st, 'chempion');
+}
+function getRankName(score) {
+  if (score >= 400) return '👑 Uzunliklar chempioni';
+  if (score >= 250) return '🚀 Bilimdon matematik';
+  if (score >= 120) return '🧭 Mohir o‘lchovchi';
+  if (score >= 40) return '⭐ Yosh tadqiqotchi';
+  return '🌱 Boshlang‘ich tadqiqotchi';
+}
+function updateTopUI() {
+  const st = currentStudent();
+  document.getElementById('topName').textContent = st.name;
+  document.getElementById('topScore').textContent = st.score;
+  document.getElementById('topStars').textContent = st.stars;
+  document.getElementById('topMedals').textContent = st.medals.length;
+  document.getElementById('homeStudentName').textContent = st.name + ' (' + st.klass + ')';
+  document.getElementById('homeRank').textContent = getRankName(st.score);
+  document.getElementById('homeScore').textContent = st.score;
+  document.getElementById('homeStars').textContent = st.stars;
+  document.getElementById('homeMedals').textContent = st.medals.length;
+  const pct = Math.round((st.completedModules.length / 10) * 100);
+  document.getElementById('homeProgressPct').textContent = pct + '%';
+  document.getElementById('homeModsDone').textContent = st.completedModules.length;
+  document.getElementById('homeProgressBar').style.width = pct + '%';
+  document.getElementById('btnSfx').classList.toggle('active', state.settings.sfx);
+  document.getElementById('btnVoice').classList.toggle('active', state.settings.voice);
+  document.getElementById('volRange').value = state.settings.volume;
+}
+
+/* --- NAVIGATION --- */
+let activeTimers = [];
+function stopActiveTimers() { activeTimers.forEach(t => clearInterval(t)); activeTimers = []; }
+
+function navigate(screenId) {
+  stopActiveTimers();
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const target = document.getElementById('screen-' + screenId);
+  if (target) target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (screenId === 'imagine') switchImagineTab(currentImagineTab || 'zoom');
+  if (screenId === 'modules') renderModulesList();
+  if (screenId === 'lab') switchLab(currentLabTab || 'ruler');
+  if (screenId === 'games') renderGamesHub();
+  if (screenId === 'practice') initPracticeScreen();
+  if (screenId === 'exam') initExamScreen();
+  if (screenId === 'team') renderTeamSetup();
+  if (screenId === 'results') renderResultsScreen();
+  if (screenId === 'teacher') renderTeacherPanel();
+}
+
+/* =========================================================================
+   EXACT MILLIMETER-BASED RANDOM TASK GENERATOR
+   ========================================================================= */
+const recentQKeys = [];
+function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function toMM(val, unit) { return val * UNIT_MM[unit]; }
+function formatCompound(totalCm) {
+  const m = Math.floor(totalCm / 100), cm = totalCm % 100;
+  if (m > 0 && cm > 0) return `${m} m ${cm} cm`;
+  return m > 0 ? `${m} m` : `${cm} cm`;
+}
+function makeUniqueOptions(correctVal, unit, poolDeltas) {
+  const opts = new Set([`${correctVal}${unit ? ' ' + unit : ''}`]);
+  let guard = 0;
+  while (opts.size < 4 && guard < 40) {
+    guard++;
+    const d = pick(poolDeltas);
+    let cand = correctVal + d;
+    if (cand <= 0) cand = correctVal + Math.abs(d) + randInt(1, 5);
+    opts.add(`${cand}${unit ? ' ' + unit : ''}`);
+  }
+  return shuffle([...opts]);
+}
+function generateQuestion(diff = 'oson', forcedTopic = null) {
+  for (let attempt = 0; attempt < 15; attempt++) {
+    const q = _buildQuestion(diff, forcedTopic);
+    if (!recentQKeys.includes(q.key)) {
+      recentQKeys.push(q.key);
+      if (recentQKeys.length > 25) recentQKeys.shift();
+      return q;
+    }
+  }
+  return _buildQuestion(diff, forcedTopic);
+}
+function _buildQuestion(diff, forcedTopic) {
+  const typesByDiff = {
+    oson: ['unit_choice', 'convert_simple', 'compare_simple', 'add_simple'],
+    orta: ['convert_med', 'compare_mixed', 'add_sub_med', 'word_simple'],
+    murakkab: ['compound_ops', 'equation', 'word_multi', 'compare_hard']
+  };
+  const topicMap = {
+    uzunlik: 'unit_choice', mm_cm: 'convert_simple', dm: 'convert_med', m: 'compare_mixed', km: 'word_simple',
+    taqqoslash: diff === 'oson' ? 'compare_simple' : 'compare_mixed',
+    aylantirish: diff === 'oson' ? 'convert_simple' : 'convert_med',
+    amallar: diff === 'murakkab' ? 'compound_ops' : 'add_sub_med',
+    masalalar: diff === 'murakkab' ? 'word_multi' : 'word_simple'
+  };
+  const qType = forcedTopic && topicMap[forcedTopic] ? topicMap[forcedTopic] : pick(typesByDiff[diff] || typesByDiff.oson);
+
+  if (qType === 'unit_choice') {
+    const items = [
+      { name: 'Chumolining uzunligi', ans: 'mm', exp: 'Chumoli juda kichkina — millimetr (mm) bilan o‘lchanadi.' },
+      { name: 'Daftar qalinligi', ans: 'mm', exp: 'Daftar qalinligi bir necha millimetr (mm) bo‘ladi.' },
+      { name: 'Qalamning uzunligi', ans: 'cm', exp: 'Qalam taxminan 15–18 santimetr (cm) bo‘ladi.' },
+      { name: 'O‘chirg‘ichning uzunligi', ans: 'cm', exp: 'O‘chirg‘ich taxminan 4–5 santimetr (cm) bo‘ladi.' },
+      { name: 'Kitobning eni (taxminan 2 ...)', ans: 'dm', exp: '2 dm = 20 cm, bu kitob eniga mos keladi.' },
+      { name: 'Sinf eshigining balandligi (taxminan 2 ...)', ans: 'm', exp: 'Eshik balandligi taxminan 2 metr (m) bo‘ladi.' },
+      { name: 'Toshkentdan Farg‘onagacha bo‘lgan masofa', ans: 'km', exp: 'Shaharlar orasidagi katta masofa kilometr (km) bilan o‘lchanadi.' }
+    ];
+    const it = pick(items);
+    return {
+      key: 'uc_' + it.name, topic: 'uzunlik', diff,
+      prompt: `«${it.name}» qaysi uzunlik birligi bilan o‘lchanadi?`,
+      answer: it.ans,
+      options: shuffle(['mm','cm','dm','m','km'].filter(u => u !== it.ans).slice(0,3).concat(it.ans)),
+      explanation: it.exp
+    };
+  }
+  if (qType === 'convert_simple') {
+    const p = pick([
+      { from: 'cm', to: 'mm', mult: 10, min: 2, max: 9, topic: 'mm_cm' },
+      { from: 'dm', to: 'cm', mult: 10, min: 2, max: 9, topic: 'dm' },
+      { from: 'm', to: 'dm', mult: 10, min: 2, max: 9, topic: 'm' },
+      { from: 'm', to: 'cm', mult: 100, min: 1, max: 8, topic: 'm' },
+      { from: 'km', to: 'm', mult: 1000, min: 1, max: 7, topic: 'km' }
+    ]);
+    const v = randInt(p.min, p.max), ans = v * p.mult;
+    return {
+      key: `cs_${v}${p.from}_${p.to}`, topic: p.topic, diff,
+      prompt: `Birlikni aylantiring: ${v} ${p.from} = ? ${p.to}`,
+      answer: `${ans} ${p.to}`,
+      options: makeUniqueOptions(ans, p.to, [p.mult, -p.mult, p.mult*2, 10, -10]),
+      explanation: `1 ${p.from} = ${p.mult} ${p.to}. Shuning uchun ${v} × ${p.mult} = ${ans} ${p.to}.`
+    };
+  }
+  if (qType === 'convert_med') {
+    const p = pick([
+      { big: 'cm', small: 'mm', mult: 10, min: 3, max: 15, topic: 'aylantirish' },
+      { big: 'dm', small: 'cm', mult: 10, min: 3, max: 18, topic: 'dm' },
+      { big: 'm', small: 'cm', mult: 100, min: 2, max: 9, topic: 'aylantirish' },
+      { big: 'km', small: 'm', mult: 1000, min: 2, max: 9, topic: 'km' },
+      { big: 'dm', small: 'mm', mult: 100, min: 1, max: 6, topic: 'dm' }
+    ]);
+    const v = randInt(p.min, p.max);
+    if (Math.random() > 0.5) {
+      const smallVal = v * p.mult;
+      return {
+        key: `cmr_${smallVal}${p.small}_${p.big}`, topic: p.topic, diff,
+        prompt: `Katta birlikka aylantiring: ${smallVal} ${p.small} = ? ${p.big}`,
+        answer: `${v} ${p.big}`,
+        options: makeUniqueOptions(v, p.big, [1, -1, 2, 10, -2]),
+        explanation: `${p.mult} ${p.small} = 1 ${p.big}. Demak, ${smallVal} : ${p.mult} = ${v} ${p.big}.`
+      };
+    } else {
+      const extra = randInt(1, p.mult === 10 ? 9 : 45), ans = v * p.mult + extra;
+      return {
+        key: `cmf_${v}${p.big}_${extra}${p.small}`, topic: p.topic, diff,
+        prompt: `Aylantiring: ${v} ${p.big} ${extra} ${p.small} = ? ${p.small}`,
+        answer: `${ans} ${p.small}`,
+        options: makeUniqueOptions(ans, p.small, [10, -10, p.mult, 5, -5]),
+        explanation: `${v} ${p.big} = ${v*p.mult} ${p.small}. ${v*p.mult} + ${extra} = ${ans} ${p.small}.`
+      };
+    }
+  }
+  if (qType === 'compare_simple' || qType === 'compare_mixed' || qType === 'compare_hard') {
+    if (qType === 'compare_hard') {
+      const m1 = randInt(1,4), cm1 = randInt(10,80), tot1 = m1*100+cm1, tot2 = tot1 + pick([-20,0,20,50,-50]);
+      const ans = tot1 > tot2 ? '>' : (tot1 < tot2 ? '<' : '=');
+      return {
+        key: `ch_${tot1}_${tot2}`, topic: 'taqqoslash', diff,
+        prompt: `Taqqoslang: ${m1} m ${cm1} cm  ___  ${tot2} cm`,
+        answer: ans, options: ['>','<','='],
+        explanation: `${m1} m ${cm1} cm = ${tot1} cm. Demak: ${tot1} cm ${ans} ${tot2} cm.`
+      };
+    }
+    let aVal, aU, bVal, bU;
+    if (qType === 'compare_simple') { aU = bU = pick(['cm','dm','m']); aVal = randInt(3,25); bVal = randInt(3,25); }
+    else {
+      const c = pick([['cm','mm',2,9,15,95],['dm','cm',1,8,10,85],['m','cm',1,5,80,520],['km','m',1,4,800,4200]]);
+      aU = c[0]; bU = c[1]; aVal = randInt(c[2],c[3]); bVal = randInt(c[4],c[5]);
+      if (Math.random() < 0.25) bVal = toMM(aVal, aU) / UNIT_MM[bU];
+    }
+    const mmA = toMM(aVal, aU), mmB = toMM(bVal, bU);
+    const ans = mmA > mmB ? '>' : (mmA < mmB ? '<' : '=');
+    return {
+      key: `cmp_${aVal}${aU}_${bVal}${bU}`, topic: 'taqqoslash', diff,
+      prompt: `Qaysi belgi to‘g‘ri?   ${aVal} ${aU}  ___  ${bVal} ${bU}`,
+      answer: ans, options: ['>','<','='],
+      explanation: `Millimetrga keltirsak: ${aVal} ${aU} = ${mmA} mm, ${bVal} ${bU} = ${mmB} mm. Demak, ${aVal} ${aU} ${ans} ${bVal} ${bU}.`
+    };
+  }
+  if (qType === 'add_simple' || qType === 'add_sub_med') {
+    const isAdd = Math.random() > 0.4;
+    if (qType === 'add_simple') {
+      const u = pick(['cm','dm','m']), a = randInt(5,25), b = randInt(3,18);
+      const x = isAdd ? a : a + b, y = isAdd ? b : a, ans = isAdd ? a + b : b, op = isAdd ? '+' : '-';
+      return {
+        key: `as_${x}${op}${y}${u}`, topic: 'amallar', diff,
+        prompt: `Hisoblang: ${x} ${u} ${op} ${y} ${u} = ?`,
+        answer: `${ans} ${u}`, options: makeUniqueOptions(ans, u, [1,-1,2,5,-3]),
+        explanation: `Birliklar bir xil (${u}): ${x} ${op} ${y} = ${ans} ${u}.`
+      };
+    }
+    const dm = randInt(4,9), cm = randInt(1,3)*10;
+    const ans = isAdd ? dm*10 + cm : dm*10 - cm, op = isAdd ? '+' : '-';
+    return {
+      key: `am_${dm}_${op}_${cm}`, topic: 'amallar', diff,
+      prompt: `Hisoblang: ${dm} dm ${op} ${cm} cm = ? cm`,
+      answer: `${ans} cm`, options: makeUniqueOptions(ans, 'cm', [10,-10,5,20]),
+      explanation: `${dm} dm = ${dm*10} cm. Endi ${dm*10} ${op} ${cm} = ${ans} cm.`
+    };
+  }
+  if (qType === 'compound_ops') {
+    if (Math.random() > 0.45) {
+      const m1=randInt(1,4), c1=randInt(2,7)*10, m2=randInt(1,3), c2=randInt(1,6)*10;
+      const tot = (m1+m2)*100 + c1 + c2, ans = formatCompound(tot);
+      return {
+        key: `co_a_${m1}_${c1}_${m2}_${c2}`, topic: 'amallar', diff,
+        prompt: `Hisoblang: ${m1} m ${c1} cm + ${m2} m ${c2} cm = ?`,
+        answer: ans, options: shuffle([...new Set([ans, formatCompound(tot+10), formatCompound(tot-10), formatCompound(tot+100)])]),
+        explanation: `${m1*100+c1} cm + ${m2*100+c2} cm = ${tot} cm = ${ans}.`
+      };
+    } else {
+      const m1=randInt(4,7), m2=randInt(1,3), c2=randInt(2,8)*10;
+      const tot = m1*100 - (m2*100+c2), ans = formatCompound(tot);
+      return {
+        key: `co_s_${m1}_${m2}_${c2}`, topic: 'amallar', diff,
+        prompt: `Hisoblang: ${m1} m - ${m2} m ${c2} cm = ?`,
+        answer: ans, options: shuffle([...new Set([ans, formatCompound(tot+20), formatCompound(tot+100), formatCompound(Math.max(10,tot-20))])]),
+        explanation: `${m1*100} cm - ${m2*100+c2} cm = ${tot} cm = ${ans}.`
+      };
+    }
+  }
+  if (qType === 'equation') {
+    const u = pick(['cm','dm','m']), x = randInt(12,45), b = randInt(10,35), sum = x + b;
+    return {
+      key: `eq_${x}_${b}_${u}`, topic: 'amallar', diff,
+      prompt: `Noma’lum uzunlikni toping:  x + ${b} ${u} = ${sum} ${u}`,
+      answer: `${x} ${u}`, options: makeUniqueOptions(x, u, [5,-5,10,2,-2]),
+      explanation: `x = ${sum} - ${b} = ${x} ${u}.`
+    };
+  }
+  if (qType === 'word_simple') {
+    const a = randInt(400,700), b = randInt(200,500);
+    return {
+      key: `ws_${a}_${b}`, topic: 'km', diff,
+      prompt: `Dilshod uyidan do‘kongacha ${a} m, do‘kondan maktabgacha ${b} m yurdi. U jami necha metr yo‘l bosdi?`,
+      answer: `${a+b} m`, options: makeUniqueOptions(a+b, 'm', [100,-100,50,200]),
+      explanation: `Ikkala masofani qo‘shamiz: ${a} m + ${b} m = ${a+b} m.`
+    };
+  }
+  const totalM = randInt(6,12), cut1 = randInt(2,4), cut2 = randInt(1,3), rem = totalM - cut1 - cut2;
+  return {
+    key: `wm_${totalM}_${cut1}_${cut2}`, topic: 'masalalar', diff,
+    prompt: `Do‘konda ${totalM} m lenta bor edi. Avval ${cut1} m, keyin yana ${cut2} m sotildi. Necha detsimetr lenta qoldi?`,
+    answer: `${rem*10} dm`, options: makeUniqueOptions(rem*10, 'dm', [10,-10,20,5]),
+    explanation: `1) ${totalM} - ${cut1} - ${cut2} = ${rem} m. 2) ${rem} m = ${rem*10} dm.`
+  };
+}
+
+/* =========================================================================
+   10 EDUCATIONAL MODULES
+   ========================================================================= */
+const MODULES_DATA = [
+  {
+    id: 1, topic: 'uzunlik', icon: '✏️', title: '1-MODUL. Uzunlik nima?', short: 'Uzun va qisqa predmetlar, chamalash va taqqoslash',
+    intro: 'Atrofimizdagi har bir narsaning bo‘yi, eni yoki uzunligi bor. Qalam daftarimizdan qisqaroq, daraxt esa uydan balandroq!',
+    problem: '🤔 Muammoli savol: Chizg‘ichsiz ikki qalamdan qaysi biri uzunroq ekanini qanday bilish mumkin?',
+    explain: `<p><strong>Uzunlik</strong> — predmetning bir uchidan ikkinchi uchigacha bo‘lgan masofa. Ikki predmetni taqqoslash uchun ularning bir uchlarini tenglashtirib yonma-yon qo‘yamiz.</p>`,
+    examples: ['Qalam va o‘chirg‘ich — kichik uzunliklar', 'Daftar va kitob — o‘rtacha uzunliklar', 'Stol va eshik — katta uzunliklar', 'Daraxt va yo‘l — juda katta uzunliklar'],
+    quiz: [
+      { q: 'Qaysi predmet eng uzun?', opts: ['O‘chirg‘ich','Qalam','Sinf doskasi','Daftar'], ans: 'Sinf doskasi', exp: 'Sinf doskasi eng uzun predmet.' },
+      { q: 'Chizg‘ichsiz ikki lentani qanday taqqoslaymiz?', opts: ['Bir uchlarini tenglashtirib yonma-yon qo‘yamiz','Rangiga qaraymiz','Og‘irligini o‘lchaymiz','Buklaymiz'], ans: 'Bir uchlarini tenglashtirib yonma-yon qo‘yamiz', exp: 'Bir uchlari teng tursa, uzunrog‘i darhol ko‘rinadi.' }
+    ]
+  },
+  {
+    id: 2, topic: 'mm_cm', icon: '📏', title: '2-MODUL. Millimetr va Santimetr', short: '1 cm = 10 mm, chizg‘ichdan to‘g‘ri foydalanish',
+    intro: 'Chizg‘ichdagi katta raqamlar — santimetr (cm), mayda chiziqchalar esa — millimetr (mm)!',
+    problem: '🤔 Muammoli savol: Chizg‘ichda 0 dan 1 gacha nechta mayda bo‘linma bor?',
+    explain: `<p><strong>1 cm = 10 mm</strong>. Chizg‘ich bilan o‘lchashda predmetning chap uchini albatta <strong>0 (nol)</strong> chiziqchasiga qo‘ying!</p>`,
+    examples: ['1 cm = 10 mm', '3 cm = 30 mm', '50 mm = 5 cm', '2 cm 5 mm = 25 mm'],
+    quiz: [
+      { q: '1 santimetr necha millimetrga teng?', opts: ['10 mm','100 mm','5 mm','1000 mm'], ans: '10 mm', exp: '1 cm = 10 mm.' },
+      { q: '6 cm necha millimetr bo‘ladi?', opts: ['60 mm','16 mm','600 mm','6 mm'], ans: '60 mm', exp: '6 × 10 = 60 mm.' }
+    ]
+  },
+  {
+    id: 3, topic: 'dm', icon: '📐', title: '3-MODUL. Detsimetr', short: '1 dm = 10 cm = 100 mm, o‘lchov tasmasi',
+    intro: '10 ta santimetr birlashib DETSIMETR (dm) birligini hosil qiladi!',
+    problem: '🤔 Muammoli savol: Daftar bo‘yi 20 cm. Uni detsimetrda qanday yozamiz?',
+    explain: `<p><strong>1 dm = 10 cm</strong> va <strong>1 dm = 100 mm</strong>. 20 cm = 2 dm!</p>`,
+    examples: ['Daftar uzunligi ≈ 2 dm (20 cm)', 'Katta chizg‘ich = 3 dm (30 cm)', 'Parta eni ≈ 6 dm (60 cm)'],
+    quiz: [
+      { q: '1 dm necha santimetrga teng?', opts: ['10 cm','100 cm','5 cm','20 cm'], ans: '10 cm', exp: '1 dm = 10 cm.' },
+      { q: '3 dm 5 cm necha santimetr?', opts: ['35 cm','8 cm','305 cm','53 cm'], ans: '35 cm', exp: '30 cm + 5 cm = 35 cm.' }
+    ]
+  },
+  {
+    id: 4, topic: 'm', icon: '🚪', title: '4-MODUL. Metr', short: '1 m = 10 dm = 100 cm = 1000 mm',
+    intro: 'Xona, eshik va doskani o‘lchash uchun METR (m) birligidan foydalanamiz!',
+    problem: '🤔 Muammoli savol: Eshik balandligi 200 cm. Bu necha metr?',
+    explain: `<p><strong>1 m = 10 dm = 100 cm = 1000 mm</strong>. 200 cm = 2 m!</p>`,
+    examples: ['Eshik balandligi ≈ 2 m', 'Sinf doskasi ≈ 3 m', 'Sinf xonasi ≈ 7–8 m'],
+    quiz: [
+      { q: '1 metr necha santimetr?', opts: ['100 cm','10 cm','1000 cm','50 cm'], ans: '100 cm', exp: '1 m = 100 cm.' },
+      { q: '4 m necha detsimetr?', opts: ['40 dm','400 dm','14 dm','4 dm'], ans: '40 dm', exp: '4 × 10 = 40 dm.' }
+    ]
+  },
+  {
+    id: 5, topic: 'km', icon: '🗺️', title: '5-MODUL. Kilometr', short: '1 km = 1000 m, masofa va shaharlararo yo‘llar',
+    intro: 'Shaharlar va uzoq yo‘llar orasidagi masofa KILOMETR (km) bilan o‘lchanadi!',
+    problem: '🤔 Muammoli savol: 1 km yo‘l bosish uchun 500 m li ko‘chadan necha marta yurish kerak?',
+    explain: `<p><strong>1 km = 1000 m</strong>. 1 km = 100 000 cm = 1 000 000 mm.</p>`,
+    examples: ['Uy va maktab ≈ 1–2 km', 'Toshkent – Samarqand ≈ 300 km', '2 km 300 m = 2300 m'],
+    quiz: [
+      { q: '1 kilometr necha metr?', opts: ['1000 m','100 m','10 m','500 m'], ans: '1000 m', exp: '1 km = 1000 m.' },
+      { q: '2 km 300 m necha metr?', opts: ['2300 m','2030 m','500 m','230 m'], ans: '2300 m', exp: '2000 m + 300 m = 2300 m.' }
+    ]
+  },
+  {
+    id: 6, topic: 'taqqoslash', icon: '⚖️', title: '6-MODUL. Uzunliklarni taqqoslash', short: '>, <, = belgilari bilan turli birliklarni taqqoslash',
+    intro: 'Turli birliklarni taqqoslashda avval ularni bir xil birlikka keltiramiz!',
+    problem: '🤔 Muammoli savol: 1 m katta mi yoki 90 cm?',
+    explain: `<p>1 m = 100 cm. 100 cm &gt; 90 cm. Demak, <strong>1 m &gt; 90 cm</strong>!</p>`,
+    examples: ['5 cm < 8 cm', '1 m > 90 cm', '2 dm > 15 cm', '30 mm < 4 cm'],
+    quiz: [
+      { q: 'Taqqoslang: 1 m  ___  90 cm', opts: ['>','<','='], ans: '>', exp: '1 m = 100 cm > 90 cm.' },
+      { q: 'Taqqoslang: 30 mm  ___  4 cm', opts: ['>','<','='], ans: '<', exp: '4 cm = 40 mm. 30 mm < 40 mm.' }
+    ]
+  },
+  {
+    id: 7, topic: 'aylantirish', icon: '🪜', title: '7-MODUL. Birliklarni aylantirish', short: 'Birliklar zinapoyasi: katta ↔ kichik birlikka o‘tish',
+    intro: 'Zinapoyadan pastga tushganda ko‘paytiramiz, tepaga chiqqanda bo‘lamiz!',
+    problem: '🤔 Muammoli savol: 5 m necha detsimetr bo‘ladi?',
+    explain: `<p>km → (×1000) → m → (×10) → dm → (×10) → cm → (×10) → mm.</p>`,
+    examples: ['3 cm = 30 mm', '50 mm = 5 cm', '200 cm = 2 m', '3 km = 3000 m'],
+    quiz: [
+      { q: '3 cm = ? mm', opts: ['30 mm','300 mm','13 mm','3 mm'], ans: '30 mm', exp: '3 × 10 = 30 mm.' },
+      { q: '200 cm = ? m', opts: ['2 m','20 m','2000 m','12 m'], ans: '2 m', exp: '200 : 100 = 2 m.' }
+    ]
+  },
+  {
+    id: 8, topic: 'amallar', icon: '➕', title: '8-MODUL. Uzunliklar ustida amallar', short: 'Qo‘shish, ayirish, ismli sonlar va tenglamalar',
+    intro: 'Ismli sonlarni qo‘shish va ayirishda bir xil birliklarni bir-biri bilan hisoblaymiz!',
+    problem: '🤔 Muammoli savol: 5 m - 2 m 40 cm qancha bo‘ladi?',
+    explain: `<p>5 m = 500 cm. 2 m 40 cm = 240 cm. 500 - 240 = 260 cm = <strong>2 m 60 cm</strong>.</p>`,
+    examples: ['2 m 30 cm + 1 m 20 cm = 3 m 50 cm', '5 m - 2 m 40 cm = 2 m 60 cm', '3 dm + 20 cm = 50 cm'],
+    quiz: [
+      { q: '2 m 30 cm + 1 m 20 cm = ?', opts: ['3 m 50 cm','3 m 10 cm','4 m 50 cm','2 m 50 cm'], ans: '3 m 50 cm', exp: '2+1=3 m; 30+20=50 cm.' },
+      { q: '3 dm + 20 cm = ? cm', opts: ['50 cm','23 cm','32 cm','500 cm'], ans: '50 cm', exp: '30 cm + 20 cm = 50 cm.' }
+    ]
+  },
+  {
+    id: 9, topic: 'masalalar', icon: '📖', title: '9-MODUL. Hayotiy masalalar', short: 'Mato, xona, daraxt, yo‘lak va sport masalalari',
+    intro: 'Kundalik hayotdagi uzunlik masalalarini 4 qadamda oson yechamiz!',
+    problem: '🤔 Muammoli savol: 600 m va 400 m yugurgan sportchi jami necha kilometr yugurdi?',
+    explain: `<p>600 m + 400 m = 1000 m = <strong>1 km</strong>!</p>`,
+    examples: ['Mato o‘lchash', 'Xona uzunligi', 'Daraxt balandligi', 'Sport masofalari'],
+    quiz: [
+      { q: 'Do‘konda 12 m matodan 4 m 50 cm sotildi. Qancha qoldi?', opts: ['7 m 50 cm','8 m 50 cm','7 m 40 cm','6 m 50 cm'], ans: '7 m 50 cm', exp: '1200 - 450 = 750 cm = 7 m 50 cm.' },
+      { q: 'Sportchi 600 m va 400 m yugurdi. Jami necha km?', opts: ['1 km','10 km','2 km','100 km'], ans: '1 km', exp: '1000 m = 1 km.' }
+    ]
+  },
+  {
+    id: 10, topic: 'masalalar', icon: '🏆', title: '10-MODUL. Yakuniy bilimlar sinovi', short: 'Barcha mavzular bo‘yicha yakuniy test',
+    intro: 'Bilimingizni yakuniy testda sinab ko‘ring!', problem: '', explain: '', examples: [], quiz: []
+  }
+];
+
+function renderModulesList() {
+  document.getElementById('moduleDetailView').style.display = 'none';
+  const list = document.getElementById('modulesListView');
+  list.style.display = 'grid';
+  const st = currentStudent();
+  list.innerHTML = MODULES_DATA.map(m => {
+    const done = st.completedModules.includes(m.id);
+    return `<div class="module-card ${done?'done':''}" onclick="${m.id===10?"navigate('exam')":`openModule(${m.id})`}">
+      <span class="mod-num">${done?'✅ Bajarildi':m.id+'-MODUL'}</span>
+      <div style="font-size:1.9rem;margin:4px 0;">${m.icon}</div>
+      <h3 style="margin-bottom:6px;">${m.title}</h3>
+      <p style="font-size:0.88rem;color:var(--muted);">${m.short}</p>
+    </div>`;
+  }).join('');
+}
+
+let activeMod = null, activeModStep = 0, modQuizIdx = 0;
+function openModule(id) {
+  if (id === 10) return navigate('exam');
+  activeMod = MODULES_DATA.find(m => m.id === id);
+  activeModStep = 0; modQuizIdx = 0;
+  document.getElementById('modulesListView').style.display = 'none';
+  document.getElementById('moduleDetailView').style.display = 'block';
+  renderModuleStep();
+}
+function renderModuleStep() {
+  const m = activeMod, view = document.getElementById('moduleDetailView');
+  const steps = ['1. Kirish', '2. Tushuntirish', '3. Misollar', '4. Tekshirish'];
+  let bodyHtml = '';
+  if (activeModStep === 0) {
+    bodyHtml = `<div style="background:var(--blue-light);padding:18px;border-radius:16px;margin-bottom:14px;"><h4>🌟 Kirish</h4><p>${m.intro}</p></div>
+                <div style="background:var(--yellow-light);padding:18px;border-radius:16px;font-weight:800;">${m.problem}</div>`;
+    autoSpeak(m.title + '. ' + m.intro);
+  } else if (activeModStep === 1) {
+    bodyHtml = `<h3 style="margin-bottom:10px;color:var(--purple);">💡 Tushuntirish</h3><div style="font-size:1.05rem;">${m.explain}</div>`;
+  } else if (activeModStep === 2) {
+    bodyHtml = `<h3 style="margin-bottom:10px;color:var(--green);">🌍 Hayotiy misollar</h3>
+      <div class="choices-grid">${m.examples.map(ex=>`<div class="card" style="margin:0;background:#f8fafc;border-color:var(--green);text-align:center;font-weight:800;">✨ ${ex}</div>`).join('')}</div>`;
+  } else {
+    const q = m.quiz[modQuizIdx];
+    if (!q) {
+      const st = currentStudent();
+      if (!st.completedModules.includes(m.id)) { st.completedModules.push(m.id); st.score += 30; st.stars += 3; checkMedals(st); saveState(); }
+      playWinSound();
+      bodyHtml = `<div style="text-align:center;padding:22px;"><div style="font-size:3.8rem;">🎉</div><h3 style="color:var(--green);">Barakalla! ${m.title} yakunlandi!</h3><p style="margin:10px 0;">+30 ball va ⭐ 3 yulduzcha!</p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px;">
+          <button class="btn btn-light" onclick="renderModulesList()">📋 Ro‘yxat</button>
+          ${m.id<10?`<button class="btn btn-primary" onclick="openModule(${m.id+1})">➡️ Keyingi modul</button>`:''}
+        </div></div>`;
+    } else {
+      bodyHtml = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span class="game-badge">Savol ${modQuizIdx+1}/${m.quiz.length}</span>
+        <button class="btn btn-sm btn-light" onclick="speakText('${q.q.replace(/'/g,"")}')">🗣️ O‘qib berish</button>
+      </div>
+      <h3 style="margin-bottom:12px;">${q.q}</h3>
+      <div class="choices-grid" id="modChoices">${shuffle(q.opts).map(o=>`<button class="choice-btn" onclick="checkModQuiz(this,'${o.replace(/'/g,"\\'")}')">${o}</button>`).join('')}</div>
+      <div class="feedback-box" id="modFeedback"></div>
+      <div id="modNextWrap" style="margin-top:12px;display:none;"><button class="btn btn-primary" onclick="modQuizIdx++;renderModuleStep()">Keyingi savol ➡️</button></div>`;
+    }
+  }
+  view.innerHTML = `<div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+      <h3 style="color:var(--blue-dark);">${m.icon} ${m.title}</h3>
+      <button class="btn btn-sm btn-light" onclick="renderModulesList()">📋 Modullar</button>
+    </div>
+    <div class="step-tabs">${steps.map((s,i)=>`<button class="step-tab ${activeModStep===i?'active':''}" onclick="activeModStep=${i};renderModuleStep()">${s}</button>`).join('')}</div>
+    ${bodyHtml}
+    ${activeModStep<3?`<div style="display:flex;justify-content:space-between;margin-top:18px;">
+      <button class="btn btn-light" ${activeModStep===0?'disabled style="opacity:0.4"':''} onclick="activeModStep--;renderModuleStep()">⬅️ Orqaga</button>
+      <button class="btn btn-primary" onclick="activeModStep++;renderModuleStep()">Davom etish ➡️</button>
+    </div>`:''}
+  </div>`;
+}
+function checkModQuiz(btn, chosen) {
+  const q = activeMod.quiz[modQuizIdx], fb = document.getElementById('modFeedback');
+  const isOk = chosen === q.ans;
+  recordAnswer(activeMod.topic, isOk, 10);
+  if (isOk) {
+    btn.classList.add('correct');
+    document.querySelectorAll('#modChoices button').forEach(b=>b.disabled=true);
+    fb.className = 'feedback-box show ok'; fb.innerHTML = `✅ To‘g‘ri! ${q.exp}`;
+    document.getElementById('modNextWrap').style.display = 'block';
+  } else {
+    btn.classList.add('wrong'); btn.disabled = true;
+    fb.className = 'feedback-box show err'; fb.innerHTML = `💡 Yana o‘ylab ko‘ring! Boshqa variantni sinab ko‘ring.`;
+  }
+}
+
+/* =========================================================================
+   INTERACTIVE VIRTUAL LABORATORY
+   ========================================================================= */
+let currentLabTab = 'ruler';
+const LAB_OBJECTS = [
+  { id: 'qalam', name: 'Qalam', cm: 12, color: '#f59e0b', emoji: '✏️' },
+  { id: 'ochirgich', name: 'O‘chirg‘ich', cm: 4.5, color: '#ec4899', emoji: '🧽' },
+  { id: 'mix', name: 'Mix', cm: 6, color: '#64748b', emoji: '🔩' },
+  { id: 'kalit', name: 'Kalit', cm: 7.5, color: '#eab308', emoji: '🔑' },
+  { id: 'barg', name: 'Barg', cm: 9, color: '#10b981', emoji: '🍃' }
+];
+let labSelectedObj = LAB_OBJECTS[0];
+
+function switchLab(tab) {
+  currentLabTab = tab;
+  ['Ruler','Tape','Map','Stairs'].forEach(t => {
+    const el = document.getElementById('labTab' + t);
+    if (el) el.className = 'btn btn-sm ' + (tab === t.toLowerCase() ? 'btn-primary' : 'btn-light');
+  });
+  const box = document.getElementById('labContent');
+  if (tab === 'ruler') renderLabRuler(box);
+  else if (tab === 'tape') renderLabTape(box);
+  else if (tab === 'map') renderLabMap(box);
+  else if (tab === 'stairs') renderLabStairs(box);
+}
+
+function renderLabRuler(box) {
+  const pxPerCm = 42, objW = Math.round(labSelectedObj.cm * pxPerCm);
+  box.innerHTML = `
+    <h3 style="margin-bottom:8px;">📏 Interaktiv millimetrli va santimetrli chizg‘ich</h3>
+    <p style="color:var(--muted);margin-bottom:10px;">Predmetni sudrab chizg‘ichning <strong>0 (nol)</strong> nuqtasiga qo‘ying va uzunligini kiriting!</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+      ${LAB_OBJECTS.map(o=>`<button class="btn btn-sm ${o.id===labSelectedObj.id?'btn-purple':'btn-light'}" onclick="labSelectedObj=LAB_OBJECTS.find(x=>x.id==='${o.id}');renderLabRuler(document.getElementById('labContent'))">${o.emoji} ${o.name}</button>`).join('')}
+    </div>
+    <div class="lab-stage" id="rulerStage">
+      <div id="labHintBanner" style="font-weight:800;color:var(--blue-dark);margin-bottom:8px;">👉 «${labSelectedObj.name}» predmetini sudrab 0 nuqtasiga keltiring!</div>
+      <div id="dragItem" class="draggable-obj" style="left:140px;top:60px;width:${objW}px;height:42px;display:flex;align-items:center;justify-content:center;background:${labSelectedObj.color};color:#fff;font-weight:900;">
+        ${labSelectedObj.emoji} ${labSelectedObj.name}
+      </div>
+      <div class="ruler-box" id="virtualRuler" style="width:${16*pxPerCm+30}px;max-width:100%;overflow-x:auto;">
+        <svg width="${16*pxPerCm+30}" height="82" style="display:block;">
+          ${Array.from({length:161},(_,i)=>{
+            const x = 15 + i*(pxPerCm/10), h = i%10===0?30:(i%5===0?20:12);
+            const lbl = i%10===0?`<text x="${x}" y="52" font-size="13" font-weight="900" fill="#1e293b" text-anchor="middle">${i/10}</text>`:'';
+            return `<line x1="${x}" y1="0" x2="${x}" y2="${h}" stroke="#1e293b" stroke-width="${i%10===0?2:1}"/>${lbl}`;
+          }).join('')}
+          <text x="15" y="72" font-size="11" font-weight="800" fill="#854d0e">cm (har kichik bo‘linma = 1 mm)</text>
+        </svg>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;">
+      <label style="font-weight:800;">Uzunlik (cm):</label>
+      <input type="number" step="0.5" id="labMeasureInput" class="input-lg" style="width:120px;" placeholder="6">
+      <button class="btn btn-success btn-sm" onclick="checkLabMeasurement()">✅ Tekshirish</button>
+      <button class="btn btn-light btn-sm" onclick="snapLabObjToZero()">🎯 0 ga tekislash</button>
+    </div>
+    <div id="labMeasureFb" class="feedback-box"></div>`;
+  enableDragInLab();
+}
+
+function enableDragInLab() {
+  const el = document.getElementById('dragItem'), stage = document.getElementById('rulerStage'), ruler = document.getElementById('virtualRuler');
+  if (!el || !stage) return;
+  let dragging = false, sx = 0, sy = 0, ol = 0, ot = 0;
+  const down = e => { dragging = true; const p = e.touches ? e.touches[0] : e; sx = p.clientX; sy = p.clientY; ol = parseFloat(el.style.left)||0; ot = parseFloat(el.style.top)||0; e.preventDefault(); };
+  const move = e => {
+    if (!dragging) return;
+    const p = e.touches ? e.touches[0] : e;
+    let nx = Math.max(0, Math.min(stage.clientWidth - el.offsetWidth, ol + p.clientX - sx));
+    let ny = Math.max(36, Math.min(stage.clientHeight - el.offsetHeight, ot + p.clientY - sy));
+    el.style.left = nx + 'px'; el.style.top = ny + 'px';
+    const zeroX = ruler.offsetLeft + 15, hint = document.getElementById('labHintBanner');
+    if (Math.abs(nx - zeroX) < 14 && ny > 95 && ny < 165) {
+      el.style.left = zeroX + 'px';
+      hint.innerHTML = '✅ Predmet 0 nuqtasiga tekislandi! O‘ng uchidagi raqamni o‘qing.';
+      hint.style.color = '#059669';
+    }
+  };
+  const up = () => { dragging = false; };
+  el.addEventListener('mousedown', down); window.addEventListener('mousemove', move); window.addEventListener('mouseup', up);
+  el.addEventListener('touchstart', down, { passive: false }); window.addEventListener('touchmove', move, { passive: false }); window.addEventListener('touchend', up);
+}
+function snapLabObjToZero() {
+  const el = document.getElementById('dragItem'), ruler = document.getElementById('virtualRuler');
+  if (el && ruler) { el.style.left = (ruler.offsetLeft + 15) + 'px'; el.style.top = (ruler.offsetTop - 46) + 'px'; }
+}
+function checkLabMeasurement() {
+  const val = parseFloat(document.getElementById('labMeasureInput').value), fb = document.getElementById('labMeasureFb');
+  if (isNaN(val)) { fb.className = 'feedback-box show err'; fb.textContent = 'Son kiriting!'; return; }
+  if (Math.abs(val - labSelectedObj.cm) < 0.01) {
+    currentStudent().gamesPlayed['lab_measure'] = (currentStudent().gamesPlayed['lab_measure'] || 0) + 1;
+    recordAnswer('mm_cm', true, 15);
+    fb.className = 'feedback-box show ok';
+    fb.innerHTML = `🎉 To‘g‘ri! ${labSelectedObj.name} = <strong>${labSelectedObj.cm} cm</strong> (${labSelectedObj.cm*10} mm)!`;
+  } else {
+    recordAnswer('mm_cm', false, 0);
+    fb.className = 'feedback-box show err';
+    fb.innerHTML = `💡 Predmet 0 dan <strong>${labSelectedObj.cm}</strong> gacha boradi. Qayta urinib ko‘ring!`;
+  }
+}
+
+function renderLabTape(box) {
+  box.innerHTML = `<h3 style="margin-bottom:8px;">📐 Detsimetr va 1 Metr ruletkasi</h3>
+    <div style="background:#f8fafc;padding:18px;border-radius:16px;border:2px solid var(--blue-light);">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <div class="stat-chip">📏 <strong id="tapeCm">50</strong> cm</div>
+        <div class="stat-chip">📐 <strong id="tapeDm">5</strong> dm</div>
+        <div class="stat-chip">🔎 <strong id="tapeMm">500</strong> mm</div>
+        <div class="stat-chip">🚪 <strong id="tapeM">0.5</strong> m</div>
+      </div>
+      <input type="range" min="10" max="100" step="10" value="50" style="width:100%;accent-color:var(--green);" oninput="updateTape(this.value)">
+      <div style="display:flex;gap:3px;margin-top:12px;" id="tapeVisual"></div>
+      <div id="tapeCompare" style="margin-top:12px;font-weight:800;color:var(--purple);"></div>
+    </div>`;
+  updateTape(50);
+}
+function updateTape(cmVal) {
+  const cm = parseInt(cmVal, 10);
+  document.getElementById('tapeCm').textContent = cm;
+  document.getElementById('tapeDm').textContent = cm/10;
+  document.getElementById('tapeMm').textContent = cm*10;
+  document.getElementById('tapeM').textContent = (cm/100).toFixed(cm===100?0:1);
+  document.getElementById('tapeVisual').innerHTML = Array.from({length:10},(_,i)=>`<div style="flex:1;padding:9px 2px;text-align:center;border-radius:8px;font-weight:800;font-size:0.8rem;background:${(i+1)*10<=cm?'#10b981':'#e2e8f0'};color:${(i+1)*10<=cm?'#fff':'#64748b'};">${i+1} dm</div>`).join('');
+  document.getElementById('tapeCompare').textContent = cm===100 ? '🏆 Aynan 1 METR = 10 dm = 100 cm = 1000 mm!' : `Bu ${cm/10} detsimetrga teng!`;
+}
+
+let mapTotalM = 0;
+function renderLabMap(box) {
+  mapTotalM = 0;
+  box.innerHTML = `<h3 style="margin-bottom:8px;">🗺️ Kilometr xaritasi (1 km = 1000 m)</h3>
+    <div style="background:#ecfdf5;border:3px solid #10b981;border-radius:16px;padding:14px;text-align:center;">
+      <svg viewBox="0 0 700 200" style="width:100%;max-width:680px;height:auto;">
+        <path d="M70 140 Q180 45 280 110 T490 85 T630 130" fill="none" stroke="#94a3b8" stroke-width="14" stroke-linecap="round"/>
+        <circle cx="70" cy="140" r="22" fill="#2563eb"/><text x="70" y="146" font-size="18" text-anchor="middle">🏠</text>
+        <circle cx="280" cy="110" r="22" fill="#f59e0b"/><text x="280" y="116" font-size="18" text-anchor="middle">🏫</text>
+        <circle cx="490" cy="85" r="22" fill="#10b981"/><text x="490" y="91" font-size="18" text-anchor="middle">🌳</text>
+        <circle cx="630" cy="130" r="22" fill="#7c3aed"/><text x="630" y="136" font-size="18" text-anchor="middle">🏟️</text>
+      </svg>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px;">
+        <button class="btn btn-sm btn-primary" onclick="addMapDist(600,'Uy → Maktab')">🏠→🏫 +600 m</button>
+        <button class="btn btn-sm btn-success" onclick="addMapDist(400,'Maktab → Bog‘')">🏫→🌳 +400 m</button>
+        <button class="btn btn-sm btn-purple" onclick="addMapDist(1000,'Bog‘ → Stadion')">🌳→🏟️ +1000 m</button>
+        <button class="btn btn-sm btn-light" onclick="mapTotalM=0;addMapDist(0,'Tozalandi')">🔄 Qayta</button>
+      </div>
+      <div id="mapOutput" style="margin-top:12px;font-size:1.2rem;font-weight:900;color:var(--blue-dark);">Bosilgan masofa: 0 m</div>
+    </div>`;
+}
+function addMapDist(m, lbl) {
+  mapTotalM += m;
+  const km = Math.floor(mapTotalM/1000), rem = mapTotalM%1000;
+  document.getElementById('mapOutput').innerHTML = `🚶 ${lbl} → Jami: <strong>${mapTotalM} m</strong> (${km>0?km+' km ':''}${rem>0||km===0?rem+' m':''})`;
+  if (m > 0) playCorrectSound();
+}
+
+function renderLabStairs(box) {
+  box.innerHTML = `<h3 style="margin-bottom:8px;">🪜 Birliklar zinapoyasi</h3>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+      <input type="number" id="stairVal" class="input-lg" value="2" min="1" max="1000" style="width:120px;" oninput="calcStairs()">
+      <select id="stairUnit" class="input-lg" onchange="calcStairs()">
+        <option value="km">km</option><option value="m" selected>m</option><option value="dm">dm</option><option value="cm">cm</option><option value="mm">mm</option>
+      </select>
+    </div>
+    <div id="stairsResult" class="staircase"></div>`;
+  calcStairs();
+}
+function calcStairs() {
+  const v = Math.max(0, parseFloat(document.getElementById('stairVal').value)||0), u = document.getElementById('stairUnit').value;
+  const mm = v * UNIT_MM[u];
+  const steps = [{u:'mm',c:'#ef4444',h:80},{u:'cm',c:'#f59e0b',h:100},{u:'dm',c:'#10b981',h:120},{u:'m',c:'#2563eb',h:140},{u:'km',c:'#7c3aed',h:160}];
+  document.getElementById('stairsResult').innerHTML = steps.map(s => {
+    const val = mm / UNIT_MM[s.u];
+    const disp = Number.isInteger(val) ? val.toLocaleString('uz-UZ') : parseFloat(val.toFixed(4));
+    return `<div class="stair-step ${s.u===u?'active-step':''}" style="background:${s.c};height:${s.h}px;width:130px;"><div>${s.u}</div><div style="font-size:0.9rem;margin-top:6px;background:rgba(0,0,0,0.2);border-radius:8px;padding:4px;">${disp} ${s.u}</div></div>`;
+  }).join('');
+}
+
+/* =========================================================================
+   12 INDEPENDENT INTERACTIVE GAMES
+   ========================================================================= */
+const GAMES_LIST = [
+  { id: 'togri_birlik', icon: '🎯', title: '1. To‘g‘ri birlikni top', desc: 'Predmetlarga mos uzunlik birligini tanlang.', tag: 'Tanlash' },
+  { id: 'olchovchi', icon: '📏', title: '2. O‘lchovchi bola', desc: 'Chizg‘ichda kesmalarning aniq uzunligini toping!', tag: 'O‘lchash' },
+  { id: 'poyga', icon: '🏎️', title: '3. Birliklar poygasi', desc: 'Tezkor aylantirish orqali finishga yeting!', tag: 'Tezlik' },
+  { id: 'juftini_top', icon: '🃏', title: '4. Juftini top', desc: 'Teng uzunlikdagi kartochkalar juftini toping!', tag: 'Xotira' },
+  { id: 'xatoni_top', icon: '🕵️', title: '5. Xatoni top', desc: '4 ta tenglikdan noto‘g‘risini aniqlang!', tag: 'Mantiq' },
+  { id: 'zinapoya', icon: '🪜', title: '6. Sehrli zinapoya', desc: 'Zinapoya pog‘onalaridan cho‘qqiga chiqing!', tag: 'Aylantirish' },
+  { id: 'uzun_qisqa', icon: '📶', title: '7. Uzun-qisqa', desc: 'Turli birliklarni eng qisqasidan uzuniga tartiblang!', tag: 'Tartiblash' },
+  { id: 'konstruktor', icon: '🧱', title: '8. Matematik konstruktor', desc: 'Bloklardan so‘ralgan aniq uzunlikni yasang!', tag: 'Yig‘ish' },
+  { id: 'sirli_quti', icon: '🎁', title: '9. Sirli quti', desc: '6 ta sirli qutidagi jumboq va bonuslarni oching!', tag: 'Sarguzasht' },
+  { id: 'detektiv', icon: '🔍', title: '10. Masalalar detektivi', desc: 'Hayotiy masalalarni maslahatlar bilan yeching!', tag: 'Masala' },
+  { id: 'poyezd', icon: '🚂', title: '11. Poyezd masofasi', desc: 'Bekatlar orasidagi m va km masofalarni hisoblang!', tag: 'Masofa' },
+  { id: 'bellashuv', icon: '⚡', title: '12. Bilimdonlar bellashuvi', desc: '60 soniyalik tezkor aralash marafon!', tag: 'Marafon' }
+];
+
+function renderGamesHub() {
+  stopActiveTimers();
+  document.getElementById('gamePlayView').style.display = 'none';
+  const hub = document.getElementById('gamesHubView');
+  hub.style.display = 'grid';
+  const st = currentStudent();
+  hub.innerHTML = GAMES_LIST.map(g => `
+    <div class="game-card" onclick="launchGame('${g.id}')">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span style="font-size:2rem;">${g.icon}</span><span class="game-badge">${g.tag}</span>
+        </div>
+        <h3 style="margin-bottom:6px;">${g.title}</h3>
+        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:10px;">${g.desc}</p>
+      </div>
+      <div style="display:flex;justify-content:space-between;border-top:1px solid #e2e8f0;padding-top:8px;">
+        <span style="font-size:0.84rem;font-weight:700;color:var(--green);">O‘ynaldi: ${st.gamesPlayed[g.id]||0}</span>
+        <span style="font-weight:900;color:var(--purple);">O‘ynash ▶️</span>
+      </div>
+    </div>`).join('');
+}
+
+function gameHeaderHtml(gameId, title, extra = '') {
+  return `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;border-bottom:2px solid var(--blue-light);padding-bottom:10px;">
+    <h3 style="color:var(--purple);">${title}</h3>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">${extra}
+      <button class="btn btn-sm btn-warning" onclick="launchGame('${gameId}')">🔄 Qayta</button>
+      <button class="btn btn-sm btn-light" onclick="renderGamesHub()">🎮 Menyu</button>
+    </div></div>`;
+}
+
+function finishGameCard(gameId, title, score, total, msg) {
+  stopActiveTimers();
+  const st = currentStudent();
+  st.gamesPlayed[gameId] = (st.gamesPlayed[gameId] || 0) + 1;
+  checkMedals(st); saveState(); playWinSound();
+  document.getElementById('gamePlayView').innerHTML = `<div class="card" style="text-align:center;padding:28px;">
+    <div style="font-size:4rem;">🏆</div><h2 style="color:var(--green);">${title} — Yakunlandi!</h2>
+    <p style="font-size:1.2rem;font-weight:800;margin:8px 0;">Natija: ${score} / ${total}</p>
+    <p style="color:var(--muted);margin-bottom:18px;">${msg}</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="launchGame('${gameId}')">🔄 Yana o‘ynash</button>
+      <button class="btn btn-light" onclick="renderGamesHub()">🎮 Boshqa o‘yinlar</button>
+    </div></div>`;
+}
+
+function launchGame(id) {
+  stopActiveTimers();
+  document.getElementById('gamesHubView').style.display = 'none';
+  const view = document.getElementById('gamePlayView');
+  view.style.display = 'block';
+  const map = { togri_birlik:startGame1, olchovchi:startGame2, poyga:startGame3, juftini_top:startGame4, xatoni_top:startGame5, zinapoya:startGame6, uzun_qisqa:startGame7, konstruktor:startGame8, sirli_quti:startGame9, detektiv:startGame10, poyezd:startGame11, bellashuv:startGame12 };
+  if (map[id]) map[id](view);
+}
+
+function startGame1(view) {
+  const pool = shuffle([
+    { emoji:'🐜', name:'Chumolining uzunligi', ans:'mm', exp:'Chumoli juda kichik — mm.' },
+    { emoji:'✏️', name:'Qalamning uzunligi', ans:'cm', exp:'Qalam taxminan 16 cm.' },
+    { emoji:'📘', name:'Kitob bo‘yi (taxminan 2 ...)', ans:'dm', exp:'2 dm = 20 cm.' },
+    { emoji:'🚪', name:'Eshik balandligi (taxminan 2 ...)', ans:'m', exp:'Eshik balandligi 2 m.' },
+    { emoji:'🚆', name:'Ikki shahar orasidagi masofa', ans:'km', exp:'Shaharlararo masofa km.' }
+  ]);
+  let idx = 0, ok = 0;
+  function render() {
+    if (idx >= pool.length) return finishGameCard('togri_birlik','🎯 To‘g‘ri birlikni top',ok,pool.length,'Ajoyib natija!');
+    const it = pool[idx];
+    view.innerHTML = `<div class="card">${gameHeaderHtml('togri_birlik','🎯 To‘g‘ri birlikni top',`<span class="stat-chip">${idx+1}/${pool.length}</span>`)}
+      <div style="text-align:center;"><div style="font-size:4rem;">${it.emoji}</div><h3>${it.name} qaysi birlikda o‘lchanadi?</h3></div>
+      <div class="choices-grid" id="g1Opts">${['mm','cm','dm','m','km'].map(u=>`<button class="choice-btn" onclick="window._g1Pick(this,'${u}')">${u} (${UNIT_NAMES[u]})</button>`).join('')}</div>
+      <div id="g1Fb" class="feedback-box"></div></div>`;
+    window._g1Pick = (btn, u) => {
+      const fb = document.getElementById('g1Fb');
+      if (u === it.ans) { ok++; recordAnswer('uzunlik',true,12); btn.classList.add('correct'); document.querySelectorAll('#g1Opts button').forEach(b=>b.disabled=true); fb.className='feedback-box show ok'; fb.innerHTML='✅ '+it.exp; setTimeout(()=>{idx++;render();},1100); }
+      else { recordAnswer('uzunlik',false,0); btn.classList.add('wrong'); btn.disabled=true; fb.className='feedback-box show err'; fb.innerHTML='💡 Yana o‘ylab ko‘ring!'; }
+    };
+  }
+  render();
+}
+
+function startGame2(view) {
+  let idx = 0, ok = 0, rounds = 5;
+  function render() {
+    if (idx >= rounds) return finishGameCard('olchovchi','📏 O‘lchovchi bola',ok,rounds,'Chizg‘ich bilan o‘lchashda usta bo‘ldingiz!');
+    const startCm = idx >= 3 ? randInt(1,3) : 0, lenCm = randInt(3,9), endCm = startCm + lenCm, px = 40;
+    const opts = makeUniqueOptions(lenCm, 'cm', [1,-1,2,3]);
+    view.innerHTML = `<div class="card">${gameHeaderHtml('olchovchi','📏 O‘lchovchi bola',`<span class="stat-chip">${idx+1}/${rounds}</span>`)}
+      <p style="font-weight:800;margin-bottom:8px;">${startCm>0?`⚠️ Kesma ${startCm} cm dan ${endCm} cm gacha turibdi. Haqiqiy uzunligini toping!`:'Kesma uzunligi necha santimetr?'}</p>
+      <div style="overflow-x:auto;background:#fef9c3;padding:14px;border-radius:14px;">
+        <svg width="${14*px+30}" height="100">
+          <rect x="${15+startCm*px}" y="8" width="${lenCm*px}" height="22" rx="6" fill="#2563eb"/>
+          <rect x="0" y="38" width="${14*px+30}" height="54" rx="6" fill="#fde047" stroke="#a16207" stroke-width="2"/>
+          ${Array.from({length:141},(_,i)=>{const x=15+i*(px/10),h=i%10===0?24:(i%5===0?16:9);return `<line x1="${x}" y1="38" x2="${x}" y2="${38+h}" stroke="#1e293b"/>`+(i%10===0?`<text x="${x}" y="82" font-size="12" font-weight="900" text-anchor="middle">${i/10}</text>`:'');}).join('')}
+        </svg>
+      </div>
+      <div class="choices-grid" id="g2Opts">${opts.map(o=>`<button class="choice-btn" onclick="window._g2Pick(this,'${o}')">${o}</button>`).join('')}</div>
+      <div id="g2Fb" class="feedback-box"></div></div>`;
+    window._g2Pick = (btn, val) => {
+      const fb = document.getElementById('g2Fb');
+      if (val === `${lenCm} cm`) { ok++; recordAnswer('mm_cm',true,15); btn.classList.add('correct'); document.querySelectorAll('#g2Opts button').forEach(b=>b.disabled=true); fb.className='feedback-box show ok'; fb.innerHTML=`✅ To‘g‘ri: ${lenCm} cm!`; setTimeout(()=>{idx++;render();},1100); }
+      else { recordAnswer('mm_cm',false,0); btn.classList.add('wrong'); btn.disabled=true; fb.className='feedback-box show err'; fb.innerHTML=`💡 ${endCm} - ${startCm} ni hisoblang!`; }
+    };
+  }
+  render();
+}
+
+function startGame3(view) {
+  let pos = 0, goal = 5, timeLeft = 45;
+  activeTimers.push(setInterval(() => {
+    timeLeft--; const el = document.getElementById('g3Time'); if (el) el.textContent = timeLeft;
+    if (timeLeft <= 0) finishGameCard('poyga','🏎️ Birliklar poygasi',pos,goal,'Vaqt tugadi! Yana urinib ko‘ring!');
+  }, 1000));
+  function render() {
+    if (pos >= goal) return finishGameCard('poyga','🏎️ Birliklar poygasi',goal,goal,`Finishga ${45-timeLeft} soniyada yetdingiz!`);
+    const q = generateQuestion(pos<2?'oson':'orta','aylantirish');
+    view.innerHTML = `<div class="card">${gameHeaderHtml('poyga','🏎️ Birliklar poygasi',`<span class="stat-chip">⏱️ <strong id="g3Time">${timeLeft}</strong> s</span>`)}
+      <div class="race-track"><div class="race-lane"><div class="race-car" style="left:${(pos/goal)*82}%;">🏎️</div></div><div class="finish-flag">🏁</div></div>
+      <h3 style="margin:12px 0;">${q.prompt}</h3>
+      <div class="choices-grid">${q.options.map(o=>`<button class="choice-btn" onclick="window._g3Pick(this,'${o.replace(/'/g,"\\'")}')">${o}</button>`).join('')}</div>
+      <div id="g3Fb" class="feedback-box"></div></div>`;
+    window._g3Pick = (btn, val) => {
+      if (val === q.answer) { pos++; recordAnswer('aylantirish',true,15); render(); }
+      else { recordAnswer('aylantirish',false,0); btn.classList.add('wrong'); btn.disabled=true; document.getElementById('g3Fb').className='feedback-box show err'; document.getElementById('g3Fb').innerHTML='💡 '+q.explanation; }
+    };
+  }
+  render();
+}
+
+function startGame4(view) {
+  const pairs = [['1 cm','10 mm'],['1 dm','10 cm'],['1 m','100 cm'],['1 km','1000 m'],['3 dm','30 cm'],['50 mm','5 cm']];
+  let cards = shuffle(pairs.flatMap((p,i)=>[{pair:i,text:p[0],flipped:false,matched:false},{pair:i,text:p[1],flipped:false,matched:false}]));
+  let sel = [], moves = 0, matched = 0;
+  function render() {
+    if (matched === pairs.length) return finishGameCard('juftini_top','🃏 Juftini top',pairs.length,pairs.length,`Barcha juftliklar ${moves} urinishda topildi!`);
+    view.innerHTML = `<div class="card">${gameHeaderHtml('juftini_top','🃏 Juftini top',`<span class="stat-chip">Topildi: ${matched}/${pairs.length}</span>`)}
+      <div class="memory-grid">${cards.map((c,i)=>`<div class="mem-card ${c.matched?'matched':(c.flipped?'flipped':'')}" onclick="window._g4Flip(${i})">${c.flipped||c.matched?c.text:'❓'}</div>`).join('')}</div></div>`;
+  }
+  window._g4Flip = i => {
+    const c = cards[i]; if (c.flipped || c.matched || sel.length >= 2) return;
+    c.flipped = true; sel.push(i); render();
+    if (sel.length === 2) {
+      moves++; const [a,b] = sel;
+      if (cards[a].pair === cards[b].pair) { cards[a].matched = cards[b].matched = true; matched++; sel = []; recordAnswer('aylantirish',true,12); setTimeout(render,350); }
+      else { playWrongSound(); setTimeout(()=>{ cards[a].flipped = cards[b].flipped = false; sel = []; render(); }, 800); }
+    }
+  };
+  render();
+}
+
+function startGame5(view) {
+  const puzzles = shuffle([
+    { items:['1 cm = 10 mm','1 dm = 10 cm','1 m = 10 cm','1 km = 1000 m'], wrong:'1 m = 10 cm', exp:'To‘g‘risi: 1 m = 100 cm!' },
+    { items:['30 mm = 3 cm','5 dm = 50 cm','2 m = 200 cm','4 km = 400 m'], wrong:'4 km = 400 m', exp:'To‘g‘risi: 4 km = 4000 m!' },
+    { items:['2 m > 150 cm','3 dm = 30 cm','50 mm > 6 cm','1 km = 1000 m'], wrong:'50 mm > 6 cm', exp:'6 cm = 60 mm, demak 50 mm < 6 cm!' },
+    { items:['1 dm = 100 mm','2 m 50 cm = 250 cm','700 cm = 7 m','60 dm = 600 m'], wrong:'60 dm = 600 m', exp:'To‘g‘risi: 60 dm = 6 m!' }
+  ]);
+  let idx = 0, ok = 0;
+  function render() {
+    if (idx >= puzzles.length) return finishGameCard('xatoni_top','🕵️ Xatoni top',ok,puzzles.length,'Zo‘r detektiv!');
+    const p = puzzles[idx];
+    view.innerHTML = `<div class="card">${gameHeaderHtml('xatoni_top','🕵️ Xatoni top',`<span class="stat-chip">${idx+1}/${puzzles.length}</span>`)}
+      <h3>Qaysi yozuv <u>NOTO‘G‘RI</u>?</h3>
+      <div class="choices-grid" id="g5Opts">${shuffle(p.items).map(t=>`<button class="choice-btn" onclick="window._g5Pick(this,'${t.replace(/'/g,"\\'")}')">${t}</button>`).join('')}</div>
+      <div id="g5Fb" class="feedback-box"></div></div>`;
+    window._g5Pick = (btn, val) => {
+      const fb = document.getElementById('g5Fb');
+      if (val === p.wrong) { ok++; recordAnswer('taqqoslash',true,15); btn.classList.add('correct'); document.querySelectorAll('#g5Opts button').forEach(b=>b.disabled=true); fb.className='feedback-box show ok'; fb.innerHTML='✅ '+p.exp; setTimeout(()=>{idx++;render();},1400); }
+      else { recordAnswer('taqqoslash',false,0); btn.classList.add('wrong'); btn.disabled=true; fb.className='feedback-box show err'; fb.innerHTML='💡 Bu to‘g‘ri yozilgan! Xatosini toping.'; }
+    };
+  }
+  render();
+}
+
+function startGame6(view) {
+  let step = 0;
+  const levels = [{from:'cm',to:'mm',v:randInt(3,9),mult:10},{from:'dm',to:'cm',v:randInt(2,8),mult:10},{from:'m',to:'dm',v:randInt(3,9),mult:10},{from:'m',to:'cm',v:randInt(2,7),mult:100},{from:'km',to:'m',v:randInt(2,6),mult:1000}];
+  function render() {
+    if (step >= levels.length) return finishGameCard('zinapoya','🪜 Sehrli zinapoya',5,5,'Cho‘qqiga chiqdingiz!');
+    const lv = levels[step], ans = lv.v * lv.mult;
+    view.innerHTML = `<div class="card">${gameHeaderHtml('zinapoya','🪜 Sehrli zinapoya',`<span class="stat-chip">${step+1}/5</span>`)}
+      <div class="staircase" style="padding:8px;">${['mm','cm','dm','m','km'].map((u,i)=>`<div class="stair-step ${i===step?'active-step':''}" style="background:${i<=step?'#10b981':'#94a3b8'};height:${50+i*16}px;width:90px;">${i===step?'🧗 ':''}${u}</div>`).join('')}</div>
+      <h3 style="text-align:center;margin:12px 0;">${lv.v} ${lv.from} = ? ${lv.to}</h3>
+      <div class="choices-grid">${makeUniqueOptions(ans,lv.to,[lv.mult,-lv.mult,10,lv.mult*2]).map(o=>`<button class="choice-btn" onclick="window._g6Pick(this,'${o}')">${o}</button>`).join('')}</div>
+      <div id="g6Fb" class="feedback-box"></div></div>`;
+    window._g6Pick = (btn, val) => {
+      if (val === `${ans} ${lv.to}`) { step++; recordAnswer('aylantirish',true,15); render(); }
+      else { recordAnswer('aylantirish',false,0); btn.classList.add('wrong'); btn.disabled=true; document.getElementById('g6Fb').className='feedback-box show err'; document.getElementById('g6Fb').innerHTML=`💡 ${lv.v} × ${lv.mult} ni hisoblang!`; }
+    };
+  }
+  render();
+}
+
+function startGame7(view) {
+  const sets = [
+    [{t:'8 cm',mm:80},{t:'1 dm',mm:100},{t:'50 mm',mm:50},{t:'1 m',mm:1000}],
+    [{t:'2 dm',mm:200},{t:'15 cm',mm:150},{t:'300 mm',mm:300},{t:'1 m',mm:1000}],
+    [{t:'1 km',mm:1000000},{t:'500 m',mm:500000},{t:'200 cm',mm:2000},{t:'90 dm',mm:9000}]
+  ];
+  let round = 0, ok = 0, pool = [], chosen = [];
+  function load() { pool = shuffle(sets[round % sets.length]); chosen = []; render(); }
+  function render() {
+    if (round >= sets.length) return finishGameCard('uzun_qisqa','📶 Uzun-qisqa',ok,sets.length,'Mukammal tartiblash!');
+    view.innerHTML = `<div class="card">${gameHeaderHtml('uzun_qisqa','📶 Uzun-qisqa',`<span class="stat-chip">${round+1}/${sets.length}</span>`)}
+      <h3>Eng qisqasidan eng uzunigacha ketma-ket bosing:</h3>
+      <div class="sort-target">${chosen.map((c,i)=>`<div class="sort-item" style="background:var(--green-light);border-color:var(--green);" onclick="window._g7Rem(${i})">${i+1}. ${c.t} ✖</div>`).join('') || '<span style="color:#94a3b8;">Pastdan tanlang...</span>'}</div>
+      <div class="sort-pool">${pool.map((c,i)=>`<div class="sort-item" onclick="window._g7Add(${i})">${c.t}</div>`).join('')}</div>
+      <button class="btn btn-success btn-sm" ${pool.length>0?'disabled style="opacity:0.5"':''} onclick="window._g7Check()">✅ Tekshirish</button>
+      <div id="g7Fb" class="feedback-box"></div></div>`;
+  }
+  window._g7Add = i => { chosen.push(pool.splice(i,1)[0]); render(); };
+  window._g7Rem = i => { pool.push(chosen.splice(i,1)[0]); render(); };
+  window._g7Check = () => {
+    const fb = document.getElementById('g7Fb');
+    if (chosen.every((c,i)=>i===0||chosen[i-1].mm<=c.mm)) { ok++; recordAnswer('taqqoslash',true,18); round++; load(); }
+    else { recordAnswer('taqqoslash',false,0); fb.className='feedback-box show err'; fb.innerHTML='💡 Hammasini cm yoki mm ga o‘tkazib qayta tartiblang!'; }
+  };
+  load();
+}
+
+function startGame8(view) {
+  const targets = [{label:'1 m 20 cm',cm:120},{label:'85 cm',cm:85},{label:'1 m 50 cm',cm:150}];
+  const blocks = [{label:'1 m (100 cm)',cm:100,c:'#7c3aed'},{label:'5 dm (50 cm)',cm:50,c:'#2563eb'},{label:'2 dm (20 cm)',cm:20,c:'#10b981'},{label:'1 dm (10 cm)',cm:10,c:'#f59e0b'},{label:'5 cm',cm:5,c:'#ef4444'}];
+  let idx = 0, cur = 0, used = [];
+  function render() {
+    if (idx >= targets.length) return finishGameCard('konstruktor','🧱 Matematik konstruktor',targets.length,targets.length,'Barcha konstruksiyalar tayyor!');
+    const t = targets[idx], pct = Math.min(100, Math.round((cur/t.cm)*100));
+    view.innerHTML = `<div class="card">${gameHeaderHtml('konstruktor','🧱 Matematik konstruktor',`<span class="stat-chip">${idx+1}/${targets.length}</span>`)}
+      <h3>Aniq <span style="color:var(--blue);">${t.label}</span> yasang! (Hozir: ${cur} cm)</h3>
+      <div class="progress-track" style="height:20px;margin:10px 0;"><div class="progress-fill" style="width:${pct}%;background:${cur>t.cm?'#ef4444':'#10b981'};"></div></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0;">${used.map((b,i)=>`<span style="background:${b.c};color:#fff;padding:6px 10px;border-radius:10px;font-weight:800;cursor:pointer;" onclick="window._g8Pop(${i})">${b.label} ✖</span>`).join('') || '<span style="color:#64748b;">Blok tanlang</span>'}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">${blocks.map((b,i)=>`<button class="btn btn-sm" style="background:${b.c};color:#fff;" onclick="window._g8Add(${i})">+ ${b.label}</button>`).join('')}</div>
+      <div id="g8Fb" class="feedback-box"></div></div>`;
+  }
+  window._g8Add = i => {
+    used.push(blocks[i]); cur += blocks[i].cm;
+    if (cur === targets[idx].cm) { recordAnswer('amallar',true,18); idx++; cur=0; used=[]; render(); }
+    else { render(); if (cur > targets[idx].cm) { playWrongSound(); document.getElementById('g8Fb').className='feedback-box show err'; document.getElementById('g8Fb').innerHTML='💡 Oshib ketdi! Ortiqcha blokni bosing.'; } }
+  };
+  window._g8Pop = i => { cur -= used[i].cm; used.splice(i,1); render(); };
+  render();
+}
+
+function startGame9(view) {
+  const boxes = Array.from({length:6},(_,i)=>({id:i,opened:false,bonus:i===2}));
+  let activeQ = null, activeBox = null, solved = 0;
+  function render() {
+    if (boxes.every(b=>b.opened) && !activeQ) return finishGameCard('sirli_quti','🎁 Sirli quti',solved,6,'Barcha qutilar ochildi!');
+    view.innerHTML = `<div class="card">${gameHeaderHtml('sirli_quti','🎁 Sirli quti',`<span class="stat-chip">${boxes.filter(b=>b.opened).length}/6</span>`)}
+      <div class="box-grid">${boxes.map(b=>`<div class="mystery-box ${b.opened?'opened':''}" onclick="window._g9Open(${b.id})">${b.opened?'✅':'🎁 '+(b.id+1)}</div>`).join('')}</div>
+      ${activeQ?`<div style="background:var(--purple-light);padding:18px;border-radius:16px;margin-top:12px;"><h3>${activeQ.prompt}</h3>
+        <div class="choices-grid">${activeQ.options.map(o=>`<button class="choice-btn" onclick="window._g9Ans(this,'${o.replace(/'/g,"\\'")}')">${o}</button>`).join('')}</div>
+        <div id="g9Fb" class="feedback-box"></div></div>`:''}</div>`;
+  }
+  window._g9Open = id => {
+    if (boxes[id].opened || activeQ) return;
+    if (boxes[id].bonus) { boxes[id].opened = true; solved++; currentStudent().score += 25; currentStudent().stars += 2; saveState(); playWinSound(); showToast('🎉 OLTIN BONUS QUTI! +25 ball va 2 yulduzcha!'); render(); return; }
+    activeBox = id; activeQ = generateQuestion(pick(['oson','orta'])); render();
+  };
+  window._g9Ans = (btn, val) => {
+    if (val === activeQ.answer) { recordAnswer(activeQ.topic,true,15); boxes[activeBox].opened=true; solved++; activeQ=null; activeBox=null; render(); }
+    else { recordAnswer(activeQ.topic,false,0); btn.classList.add('wrong'); btn.disabled=true; document.getElementById('g9Fb').className='feedback-box show err'; document.getElementById('g9Fb').innerHTML='💡 '+activeQ.explanation; }
+  };
+  render();
+}
+
+function startGame10(view) {
+  const cases = [
+    { icon:'🧵', text:'Tikuvchi 6 m matodan 2 m 30 cm va 1 m 70 cm ishlatdi. Qancha qoldi?', hint:'2 m 30 cm + 1 m 70 cm = 4 m. 6 m - 4 m = ?', ans:'2 m', opts:['2 m','3 m','2 m 40 cm','1 m 50 cm'] },
+    { icon:'🌳', text:'Chinor 15 m, archa undan 4 m past. Archa necha detsimetr?', hint:'15 - 4 = 11 m = 110 dm.', ans:'110 dm', opts:['110 dm','11 dm','190 dm','100 dm'] },
+    { icon:'🏃', text:'Aziza 450 m, ukasi undan 150 m ko‘p yugurdi. Birgalikda necha metr?', hint:'Ukasi 600 m. 450 + 600 = ?', ans:'1050 m', opts:['1050 m','600 m','1000 m','950 m'] }
+  ];
+  let idx = 0, ok = 0, showHint = false;
+  function render() {
+    if (idx >= cases.length) return finishGameCard('detektiv','🔍 Masalalar detektivi',ok,cases.length,'Barcha masalalar yechildi!');
+    const c = cases[idx];
+    view.innerHTML = `<div class="card">${gameHeaderHtml('detektiv','🔍 Masalalar detektivi',`<span class="stat-chip">${idx+1}/${cases.length}</span>`)}
+      <div style="background:#f8fafc;border-left:6px solid var(--purple);padding:16px;border-radius:14px;margin-bottom:12px;"><div style="font-size:2.2rem;">${c.icon}</div><p style="font-weight:800;">${c.text}</p></div>
+      <button class="btn btn-sm btn-warning" onclick="window._g10Hint()">💡 Maslahat</button>
+      ${showHint?`<div style="margin-top:8px;background:var(--yellow-light);padding:10px;border-radius:10px;font-weight:700;">🔎 ${c.hint}</div>`:''}
+      <div class="choices-grid" id="g10Opts">${shuffle(c.opts).map(o=>`<button class="choice-btn" onclick="window._g10Pick(this,'${o}')">${o}</button>`).join('')}</div>
+      <div id="g10Fb" class="feedback-box"></div></div>`;
+  }
+  window._g10Hint = () => { showHint = true; render(); };
+  window._g10Pick = (btn, val) => {
+    const c = cases[idx], fb = document.getElementById('g10Fb');
+    if (val === c.ans) { ok++; recordAnswer('masalalar',true,20); btn.classList.add('correct'); document.querySelectorAll('#g10Opts button').forEach(b=>b.disabled=true); fb.className='feedback-box show ok'; fb.innerHTML='✅ '+c.hint; setTimeout(()=>{idx++;showHint=false;render();},1300); }
+    else { recordAnswer('masalalar',false,0); btn.classList.add('wrong'); btn.disabled=true; fb.className='feedback-box show err'; fb.innerHTML='💡 Maslahatni ochib ko‘ring!'; }
+  };
+  render();
+}
+
+function startGame11(view) {
+  const stops = [
+    { q:'Poyezd 1 km 400 m yurdi. Bu necha metr?', ans:'1400 m', opts:['1400 m','1040 m','140 m','14000 m'], exp:'1000 + 400 = 1400 m.' },
+    { q:'2 km yo‘ldan 700 m yurildi. Yana necha metr qoldi?', ans:'1300 m', opts:['1300 m','1700 m','2700 m','300 m'], exp:'2000 - 700 = 1300 m.' },
+    { q:'Poyezd 3000 m yurdi. Bu necha kilometr?', ans:'3 km', opts:['3 km','30 km','300 km','13 km'], exp:'3000 m = 3 km.' }
+  ];
+  let idx = 0, ok = 0;
+  function render() {
+    if (idx >= stops.length) return finishGameCard('poyezd','🚂 Poyezd masofasi',ok,stops.length,'Manzilga yetdingiz!');
+    const s = stops[idx];
+    view.innerHTML = `<div class="card">${gameHeaderHtml('poyezd','🚂 Poyezd masofasi',`<span class="stat-chip">${idx+1}/${stops.length}</span>`)}
+      <div class="race-track" style="background:#0f172a;"><div class="race-lane" style="border-bottom-color:#38bdf8;"><div class="race-car" style="left:${(idx/stops.length)*80}%;">🚂🚃</div></div><div class="finish-flag">🚉</div></div>
+      <h3 style="margin:12px 0;">${s.q}</h3>
+      <div class="choices-grid">${shuffle(s.opts).map(o=>`<button class="choice-btn" onclick="window._g11Pick(this,'${o}')">${o}</button>`).join('')}</div>
+      <div id="g11Fb" class="feedback-box"></div></div>`;
+    window._g11Pick = (btn, val) => {
+      if (val === s.ans) { ok++; recordAnswer('km',true,15); idx++; render(); }
+      else { recordAnswer('km',false,0); btn.classList.add('wrong'); btn.disabled=true; document.getElementById('g11Fb').className='feedback-box show err'; document.getElementById('g11Fb').innerHTML='💡 '+s.exp; }
+    };
+  }
+  render();
+}
+
+function startGame12(view) {
+  let timeLeft = 60, score = 0, answered = 0;
+  activeTimers.push(setInterval(() => {
+    timeLeft--; const el = document.getElementById('g12Time'); if (el) el.textContent = timeLeft;
+    if (timeLeft <= 0) finishGameCard('bellashuv','⚡ Bilimdonlar bellashuvi',score,Math.max(score,answered),`60 soniyada ${score} ta to‘g‘ri javob!`);
+  }, 1000));
+  function render() {
+    const q = generateQuestion(score<3?'oson':(score<7?'orta':'murakkab'));
+    view.innerHTML = `<div class="card">${gameHeaderHtml('bellashuv','⚡ Bilimdonlar bellashuvi',`<span class="stat-chip">⏱️ <strong id="g12Time">${timeLeft}</strong> s</span><span class="stat-chip">⚡ ${score}</span>`)}
+      <h3 style="margin-bottom:12px;">${q.prompt}</h3>
+      <div class="choices-grid">${q.options.map(o=>`<button class="choice-btn" onclick="window._g12Pick('${o.replace(/'/g,"\\'")}')">${o}</button>`).join('')}</div></div>`;
+    window._g12Pick = val => { answered++; if (val===q.answer){score++;recordAnswer(q.topic,true,12);} else recordAnswer(q.topic,false,0); render(); };
+  }
+  render();
+}
+
+/* =========================================================================
+   ADAPTIVE PRACTICE, FINAL EXAM, TEAM MODE, RESULTS & TEACHER PANEL
+   ========================================================================= */
+let pracDiff = 'oson', pracTopic = '', pracStreak = 0, pracQ = null;
+function initPracticeScreen() { pracDiff = state.settings.difficulty || 'oson'; pracStreak = 0; nextPracticeQ(); }
+function nextPracticeQ() {
+  pracQ = generateQuestion(pracDiff, pracTopic || null);
+  document.getElementById('practiceContainer').innerHTML = `
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-sm ${pracDiff==='oson'?'btn-success':'btn-light'}" onclick="pracDiff='oson';nextPracticeQ()">🟢 Oson</button>
+        <button class="btn btn-sm ${pracDiff==='orta'?'btn-warning':'btn-light'}" onclick="pracDiff='orta';nextPracticeQ()">🟡 O‘rta</button>
+        <button class="btn btn-sm ${pracDiff==='murakkab'?'btn-danger':'btn-light'}" onclick="pracDiff='murakkab';nextPracticeQ()">🔴 Murakkab</button>
+      </div>
+      <select class="input-lg" style="padding:6px 10px;font-size:0.92rem;" onchange="pracTopic=this.value;nextPracticeQ()">
+        <option value="">🎯 Barcha mavzular</option>
+        ${Object.entries(TOPIC_NAMES).map(([k,v])=>`<option value="${k}" ${pracTopic===k?'selected':''}>${v}</option>`).join('')}
+      </select>
+    </div>
+    <span class="game-badge">Mavzu: ${TOPIC_NAMES[pracQ.topic]||pracQ.topic} | Ketma-ket: 🔥 ${pracStreak}</span>
+    <h3 style="margin:12px 0;">${pracQ.prompt}</h3>
+    <div class="choices-grid" id="pracOpts">${pracQ.options.map(o=>`<button class="choice-btn" onclick="checkPracticeAns(this,'${o.replace(/'/g,"\\'")}')">${o}</button>`).join('')}</div>
+    <div id="pracFb" class="feedback-box"></div>
+    <div id="pracNext" style="margin-top:12px;display:none;"><button class="btn btn-primary" onclick="nextPracticeQ()">Keyingi topshiriq ➡️</button></div>`;
+}
+function checkPracticeAns(btn, val) {
+  const fb = document.getElementById('pracFb');
+  if (val === pracQ.answer) {
+    pracStreak++; recordAnswer(pracQ.topic,true,pracDiff==='murakkab'?20:12);
+    btn.classList.add('correct'); document.querySelectorAll('#pracOpts button').forEach(b=>b.disabled=true);
+    let msg = '';
+    if (pracStreak>=3 && pracDiff==='oson'){pracDiff='orta';pracStreak=0;msg='<br>🚀 O‘rta darajaga ko‘tarildingiz!';}
+    else if (pracStreak>=3 && pracDiff==='orta'){pracDiff='murakkab';pracStreak=0;msg='<br>🔥 Murakkab darajaga ko‘tarildingiz!';}
+    fb.className='feedback-box show ok'; fb.innerHTML=`✅ To‘g‘ri! ${pracQ.explanation}${msg}`;
+    document.getElementById('pracNext').style.display='block';
+  } else {
+    pracStreak=0; recordAnswer(pracQ.topic,false,0); btn.classList.add('wrong'); btn.disabled=true;
+    fb.className='feedback-box show err'; fb.innerHTML=`💡 ${pracQ.explanation}`;
+    document.getElementById('pracNext').style.display='block';
+  }
+}
+
+/* EXAM */
+let examQs=[], examIdx=0, examOk=0, examWrong=0, examStart=0, examTopicRes={};
+function initExamScreen() {
+  const c = state.settings.questionCount || 10;
+  document.getElementById('examContainer').innerHTML = `<div style="text-align:center;padding:18px;">
+    <div style="font-size:3.8rem;">📝</div><h2 style="color:var(--blue-dark);">Yakuniy Bilimlar Sinovi</h2>
+    <p style="margin:10px auto;max-width:560px;color:var(--muted);">Barcha mavzulardan <strong>${c} ta</strong> tasodifiy savol. Yakunda baho va tavsiyalar beriladi.</p>
+    <button class="btn btn-primary" onclick="startExam()" style="margin-top:10px;">🚀 Sinovni boshlash</button></div>`;
+}
+function startExam() {
+  const c = state.settings.questionCount || 10;
+  examQs = Array.from({length:c},(_,i)=>generateQuestion(i<c*0.4?'oson':(i<c*0.75?'orta':'murakkab')));
+  examIdx=0; examOk=0; examWrong=0; examStart=Date.now(); examTopicRes={}; renderExamQ();
+}
+function renderExamQ() {
+  if (examIdx >= examQs.length) return finishExam();
+  const q = examQs[examIdx];
+  document.getElementById('examContainer').innerHTML = `
+    <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><span class="game-badge">Savol ${examIdx+1}/${examQs.length}</span><span class="stat-chip">✅ ${examOk} | ❌ ${examWrong}</span></div>
+    <h3 style="margin-bottom:12px;">${q.prompt}</h3>
+    <div class="choices-grid" id="examOpts">${q.options.map(o=>`<button class="choice-btn" onclick="answerExam(this,'${o.replace(/'/g,"\\'")}')">${o}</button>`).join('')}</div>
+    <div id="examFb" class="feedback-box"></div>
+    <div id="examNext" style="margin-top:12px;display:none;"><button class="btn btn-primary" onclick="examIdx++;renderExamQ()">Keyingi ➡️</button></div>`;
+}
+function answerExam(btn, val) {
+  const q = examQs[examIdx], fb = document.getElementById('examFb');
+  document.querySelectorAll('#examOpts button').forEach(b=>b.disabled=true);
+  if (!examTopicRes[q.topic]) examTopicRes[q.topic] = {ok:0,err:0};
+  if (val === q.answer) { examOk++; examTopicRes[q.topic].ok++; recordAnswer(q.topic,true,15); btn.classList.add('correct'); fb.className='feedback-box show ok'; fb.innerHTML='✅ '+q.explanation; }
+  else { examWrong++; examTopicRes[q.topic].err++; recordAnswer(q.topic,false,0); btn.classList.add('wrong'); fb.className='feedback-box show err'; fb.innerHTML=`❌ To‘g‘risi: <strong>${q.answer}</strong>. ${q.explanation}`; }
+  document.getElementById('examNext').style.display='block';
+}
+function finishExam() {
+  const tot = examQs.length, pct = Math.round((examOk/tot)*100), secs = Math.max(1, Math.round((Date.now()-examStart)/1000));
+  const grade = pct>=90?'A’lo: «Uzunliklar chempioni» 🏆':(pct>=75?'Yaxshi: «Bilimdon matematik» 🌟':(pct>=60?'Qoniqarli: «Harakat qilayotgan bilimdon» 👍':'Qo‘shimcha mashq tavsiya etiladi 📚'));
+  const st = currentStudent();
+  st.examHistory.push({date:new Date().toLocaleDateString('uz-UZ'),pct,ok:examOk,total:tot,secs});
+  if (!st.completedModules.includes(10) && pct>=60) st.completedModules.push(10);
+  checkMedals(st); saveState(); if (pct>=75) playWinSound();
+  document.getElementById('examContainer').innerHTML = `<div style="text-align:center;">
+    <div style="font-size:3.8rem;">${pct>=90?'🏆':'🌟'}</div><h2>${grade}</h2>
+    <p style="font-weight:800;margin:10px 0;">Natija: ${pct}% (${examOk}/${tot}) | Vaqt: ${secs} s</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px;">
+      <button class="btn btn-primary" onclick="startExam()">🔄 Qayta topshirish</button>
+      <button class="btn btn-success" onclick="navigate('results')">🏅 Natijalarim</button>
+    </div></div>`;
+}
+
+/* TEAM MODE */
+let teamState = null;
+function renderTeamSetup() {
+  stopActiveTimers();
+  document.getElementById('teamContainer').innerHTML = `
+    <h3 style="margin-bottom:12px;">🤝 Sinf jamoalarini sozlang</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px;">
+      <select id="tmCount" class="input-lg" onchange="document.getElementById('tm3Wrap').style.display=this.value==='3'?'block':'none'"><option value="2">2 ta jamoa</option><option value="3">3 ta jamoa</option></select>
+      <select id="tmRounds" class="input-lg"><option value="3">3 raund</option><option value="5" selected>5 raund</option></select>
+      <select id="tmSec" class="input-lg"><option value="15">15 soniya</option><option value="25" selected>25 soniya</option></select>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px;">
+      <input id="tmName1" class="input-lg" value="Bilimdonlar" placeholder="1-jamoa">
+      <input id="tmName2" class="input-lg" value="Chaqmoqlar" placeholder="2-jamoa">
+      <div id="tm3Wrap" style="display:none;"><input id="tmName3" class="input-lg" style="width:100%;" value="Yulduzlar" placeholder="3-jamoa"></div>
+    </div>
+    <button class="btn btn-success" onclick="startTeamMatch()">🏁 Musobaqani boshlash!</button>`;
+}
+function startTeamMatch() {
+  const cnt = parseInt(document.getElementById('tmCount').value,10), rounds = parseInt(document.getElementById('tmRounds').value,10), sec = parseInt(document.getElementById('tmSec').value,10);
+  const colors = ['#2563eb','#10b981','#7c3aed'], teams = [];
+  for (let i=1;i<=cnt;i++) teams.push({name:document.getElementById('tmName'+i).value.trim()||`${i}-jamoa`,color:colors[i-1],score:0});
+  teamState = { teams, totalTurns: cnt*rounds, turn: 0, sec, timeLeft: sec, q: null };
+  nextTeamTurn();
+}
+function nextTeamTurn() {
+  stopActiveTimers();
+  if (teamState.turn >= teamState.totalTurns) return finishTeamMatch();
+  const curIdx = teamState.turn % teamState.teams.length;
+  teamState.timeLeft = teamState.sec; teamState.q = generateQuestion(pick(['oson','orta']));
+  activeTimers.push(setInterval(() => {
+    teamState.timeLeft--; const el = document.getElementById('tmTimer'); if (el) el.textContent = teamState.timeLeft;
+    if (teamState.timeLeft <= 0) { playWrongSound(); teamState.turn++; nextTeamTurn(); }
+  }, 1000));
+  document.getElementById('teamContainer').innerHTML = `
+    <div class="teams-bar">${teamState.teams.map((tm,i)=>`<div class="team-box ${i===curIdx?'active-turn':''}" style="background:${tm.color};"><div>${i===curIdx?'👉 ':''}${tm.name}</div><div class="team-score">${tm.score}</div></div>`).join('')}</div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><span class="game-badge">Savol ${teamState.turn+1}/${teamState.totalTurns}</span><span class="stat-chip">⏱️ <strong id="tmTimer">${teamState.timeLeft}</strong> s</span></div>
+    <h3 style="margin-bottom:12px;">${teamState.q.prompt}</h3>
+    <div class="choices-grid" id="tmOpts">${teamState.q.options.map(o=>`<button class="choice-btn" onclick="answerTeam(this,'${o.replace(/'/g,"\\'")}')">${o}</button>`).join('')}</div>
+    <div id="tmFb" class="feedback-box"></div>`;
+}
+function answerTeam(btn, val) {
+  stopActiveTimers();
+  const cur = teamState.teams[teamState.turn % teamState.teams.length], fb = document.getElementById('tmFb');
+  document.querySelectorAll('#tmOpts button').forEach(b=>b.disabled=true);
+  if (val === teamState.q.answer) { cur.score += 10; playCorrectSound(); btn.classList.add('correct'); fb.className='feedback-box show ok'; fb.innerHTML=`✅ ${cur.name} +10 ball!`; }
+  else { playWrongSound(); btn.classList.add('wrong'); fb.className='feedback-box show err'; fb.innerHTML=`❌ To‘g‘risi: ${teamState.q.answer}`; }
+  setTimeout(()=>{ teamState.turn++; nextTeamTurn(); }, 1300);
+}
+function finishTeamMatch() {
+  stopActiveTimers(); playWinSound();
+  const sorted = [...teamState.teams].sort((a,b)=>b.score-a.score);
+  document.getElementById('teamContainer').innerHTML = `<div style="text-align:center;padding:20px;">
+    <div style="font-size:4rem;">🏆</div><h2 style="color:var(--purple);">G‘OLIB: ${sorted[0].name}!</h2>
+    <div class="teams-bar" style="margin:16px 0;">${sorted.map((tm,i)=>`<div class="team-box" style="background:${tm.color};"><div>${i===0?'🥇':(i===1?'🥈':'🥉')} ${tm.name}</div><div class="team-score">${tm.score}</div></div>`).join('')}</div>
+    <button class="btn btn-primary" onclick="renderTeamSetup()">🔄 Yangi musobaqa</button></div>`;
+}
+
+/* RESULTS */
+function renderResultsScreen() {
+  const st = currentStudent(), tot = st.correct + st.wrong, acc = tot ? Math.round((st.correct/tot)*100) : 0;
+  document.getElementById('resultsContainer').innerHTML = `
+    <div class="card"><h3>🧑‍🎓 ${st.name} (${st.klass}) — ${getRankName(st.score)}</h3>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
+        <div class="stat-chip">🏆 Ball: <strong>${st.score}</strong></div>
+        <div class="stat-chip">⭐ Yulduz: <strong>${st.stars}</strong></div>
+        <div class="stat-chip">✅ To‘g‘ri: <strong>${st.correct}</strong></div>
+        <div class="stat-chip">📊 Aniqlik: <strong>${acc}%</strong></div>
+      </div></div>
+    <div class="card"><h3 style="margin-bottom:10px;">🏅 Medallar (${st.medals.length}/7)</h3>
+      <div class="medals-grid">${MEDALS.map(m=>`<div class="medal-card ${st.medals.includes(m.id)?'earned':''}"><div class="medal-icon">${m.icon}</div><div style="font-weight:900;font-size:0.9rem;">${m.name}</div></div>`).join('')}</div></div>
+    <div class="card"><h3 style="margin-bottom:10px;">🗺️ Mavzular bo‘yicha o‘zlashtirish</h3>
+      ${Object.entries(TOPIC_NAMES).map(([k,n])=>{const t=st.topics[k]||{ok:0,err:0}, s=t.ok+t.err, p=s?Math.round((t.ok/s)*100):0; return `<div class="bar-row"><div class="bar-label">${n}</div><div class="bar-bg"><div class="bar-val" style="width:${Math.max(p,4)}%;background:${p>=75?'#10b981':'#2563eb'};">${s?p+'%':'—'}</div></div></div>`;}).join('')}</div>`;
+}
+
+/* TEACHER PANEL */
+function renderTeacherPanel() {
+  const st = currentStudent();
+  document.getElementById('teacherContainer').innerHTML = `
+    <div class="card no-print">
+      <h3 style="margin-bottom:10px;">➕ O‘quvchi qo‘shish va sozlamalar</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+        <input id="newStName" class="input-lg" placeholder="O‘quvchi ismi..." style="width:200px;">
+        <select id="newStClass" class="input-lg"><option>3-A</option><option>3-B</option><option>3-V</option></select>
+        <button class="btn btn-success btn-sm" onclick="addNewStudent()">➕ Qo‘shish</button>
+        <button class="btn btn-danger btn-sm" onclick="resetAllData()">🗑️ Natijalarni tozalash</button>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <label style="font-weight:800;">Savollar: <select class="input-lg" style="padding:6px;" onchange="state.settings.questionCount=parseInt(this.value,10);saveState()">${[5,10,15,20].map(n=>`<option value="${n}" ${state.settings.questionCount===n?'selected':''}>${n}</option>`).join('')}</select></label>
+        <label style="font-weight:800;">Daraja: <select class="input-lg" style="padding:6px;" onchange="state.settings.difficulty=this.value;saveState()"><option value="oson" ${state.settings.difficulty==='oson'?'selected':''}>Oson</option><option value="orta" ${state.settings.difficulty==='orta'?'selected':''}>O‘rta</option><option value="murakkab" ${state.settings.difficulty==='murakkab'?'selected':''}>Murakkab</option></select></label>
+      </div>
+    </div>
+    <div class="card"><h3 style="margin-bottom:8px;">📋 O‘quvchilar ro‘yxati</h3>
+      <div style="overflow-x:auto;"><table class="data-table"><thead><tr><th>Ism</th><th>Sinf</th><th>Ball</th><th>Modullar</th><th>To‘g‘ri/Xato</th><th class="no-print">Amal</th></tr></thead>
+      <tbody>${state.students.map(s=>`<tr style="${s.id===st.id?'background:#eff6ff;font-weight:800;':''}"><td>${s.name}</td><td>${s.klass}</td><td>${s.score}</td><td>${s.completedModules.length}/10</td><td>✅${s.correct} / ❌${s.wrong}</td><td class="no-print"><button class="btn btn-sm btn-primary" onclick="state.activeStudentId='${s.id}';saveState();renderTeacherPanel()">Tanlash</button></td></tr>`).join('')}</tbody></table></div></div>`;
+}
+function addNewStudent() {
+  const n = document.getElementById('newStName').value.trim();
+  if (!n) return showToast('Iltimos, o‘quvchi ismini kiriting!');
+  const st = createEmptyStudent(n, document.getElementById('newStClass').value);
+  state.students.push(st); state.activeStudentId = st.id; saveState(); renderTeacherPanel();
+  showToast('Yangi o‘quvchi qo‘shildi: ' + n);
+}
+function resetAllData() {
+  openConfirmModal('Barcha o‘quvchilar natijalarini tozalab, yangi mashg‘ulot boshlaysizmi?', () => {
+    localStorage.removeItem(STORAGE_KEY); loadState(); renderTeacherPanel();
+    showToast('Barcha natijalar tozalandi!');
+  });
+}
+function downloadBlob(content, filename, mime) {
+  const blob = new Blob([content], { type: mime }), a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = filename; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function exportCSV() {
+  const rows = [['Ism','Sinf','Ball','Yulduzlar','Medallar','Modullar','Togri','Xato']];
+  state.students.forEach(s => rows.push([s.name,s.klass,s.score,s.stars,s.medals.length,s.completedModules.length,s.correct,s.wrong]));
+  downloadBlob('\uFEFF' + rows.map(r=>r.join(',')).join('\n'), 'uzunliklar_olami.csv', 'text/csv;charset=utf-8;');
+}
+function exportJSON() { downloadBlob(JSON.stringify(state, null, 2), 'uzunliklar_olami.json', 'application/json'); }
+
+/* =========================================================================
+   «👁️ TASAVVUR OLAMI» — 5 INTERACTIVE VISUALIZATION STUDIOS
+   ========================================================================= */
+let currentImagineTab = 'zoom';
+let zoomLevelIdx = 0; // 0:mm, 1:cm, 2:dm, 3:m, 4:km
+let buildModeIdx = 0; // 0:mm->cm, 1:cm->dm, 2:dm->m, 3:100m->km
+let buildCount = 0;
+
+function switchImagineTab(tab) {
+  stopActiveTimers();
+  currentImagineTab = tab;
+  const map = { zoom:'Zoom', build:'Build', body:'Body', compare:'Compare', guess:'Guess' };
+  Object.entries(map).forEach(([k, suffix]) => {
+    const el = document.getElementById('imTab' + suffix);
+    if (el) el.className = 'btn btn-sm ' + (tab === k ? 'btn-purple' : 'btn-light');
+  });
+  const box = document.getElementById('imagineContent');
+  if (tab === 'zoom') renderImagineZoom(box);
+  else if (tab === 'build') renderImagineBuild(box);
+  else if (tab === 'body') renderImagineBody(box);
+  else if (tab === 'compare') renderImagineCompare(box);
+  else if (tab === 'guess') renderImagineGuess(box);
+}
+
+/* 1. SEHRLI LUPA VA MASSHTAB (ZOOM) */
+function renderImagineZoom(box) {
+  const units = ['mm', 'cm', 'dm', 'm', 'km'];
+  const labels = ['1 mm (Millimetr)', '1 cm (Santimetr)', '1 dm (Detsimetr)', '1 m (Metr)', '1 km (Kilometr)'];
+  let stageHtml = '';
+
+  if (zoomLevelIdx === 0) {
+    // mm stage with real 5x5 mm math notebook grid background
+    stageHtml = `
+      <div class="grid-paper">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <span class="game-badge" style="background:#fee2e2;color:#b91c1c;">🔎 1 katak = 5 mm | 2 katak = 10 mm = 1 cm</span>
+          <span style="font-weight:800;color:var(--blue-dark);">Matematika daftarining kataklari ustida:</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;align-items:end;">
+          <div style="background:rgba(255,255,255,0.92);padding:12px;border-radius:14px;border:2px solid #cbd5e1;text-align:center;">
+            <svg width="120" height="56" viewBox="0 0 120 56">
+              <line x1="20" y1="28" x2="90" y2="28" stroke="#f59e0b" stroke-width="10"/>
+              <polygon points="90,23 102,28 90,33" fill="#1e293b"/>
+              <circle cx="102" cy="28" r="3" fill="#ef4444"/>
+            </svg>
+            <div style="font-weight:900;color:#dc2626;">Qalam uchi ≈ 1 mm</div>
+            <div style="font-size:0.82rem;color:var(--muted);">Juda ingichka nuqta!</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.92);padding:12px;border-radius:14px;border:2px solid #cbd5e1;text-align:center;">
+            <svg width="120" height="56" viewBox="0 0 120 56">
+              <rect x="30" y="24" width="60" height="8" rx="3" fill="#eab308" stroke="#a16207" stroke-width="2"/>
+            </svg>
+            <div style="font-weight:900;color:#b45309;">Tanga qalinligi ≈ 2 mm</div>
+            <div style="font-size:0.82rem;color:var(--muted);">1 katakning yarmidan kam</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.92);padding:12px;border-radius:14px;border:2px solid #cbd5e1;text-align:center;">
+            <svg width="120" height="56" viewBox="0 0 120 56">
+              <ellipse cx="48" cy="30" rx="8" ry="6" fill="#1e293b"/>
+              <ellipse cx="62" cy="30" rx="7" ry="5" fill="#1e293b"/>
+              <circle cx="74" cy="29" r="5" fill="#1e293b"/>
+              <line x1="45" y1="36" x2="40" y2="44" stroke="#1e293b" stroke-width="2"/>
+              <line x1="60" y1="35" x2="60" y2="44" stroke="#1e293b" stroke-width="2"/>
+              <line x1="72" y1="34" x2="78" y2="44" stroke="#1e293b" stroke-width="2"/>
+            </svg>
+            <div style="font-weight:900;color:#1e293b;">Chumoli ≈ 5 mm</div>
+            <div style="font-size:0.82rem;color:var(--muted);">Aynan 1 ta daftar katagi!</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.92);padding:12px;border-radius:14px;border:2px solid #cbd5e1;text-align:center;">
+            <svg width="120" height="56" viewBox="0 0 120 56">
+              <ellipse cx="60" cy="28" rx="18" ry="7" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            </svg>
+            <div style="font-weight:900;color:#059669;">Guruch donasi ≈ 6 mm</div>
+            <div style="font-size:0.82rem;color:var(--muted);">1 katakdan sal uzunroq</div>
+          </div>
+        </div>
+      </div>`;
+  } else if (zoomLevelIdx === 1) {
+    // cm stage
+    stageHtml = `
+      <div class="grid-paper">
+        <div style="font-weight:800;color:var(--blue-dark);margin-bottom:12px;">📏 Santimetr (1 cm = 10 mm = 2 ta daftar katagi) — Proporsional ko‘rinish:</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;align-items:center;gap:12px;"><div style="width:140px;font-weight:800;">👆 Barmoq eni</div><div style="width:28px;height:26px;background:#f59e0b;border-radius:8px;color:#fff;font-size:0.75rem;font-weight:900;display:flex;align-items:center;justify-content:center;">1</div><strong>1 cm</strong></div>
+          <div style="display:flex;align-items:center;gap:12px;"><div style="width:140px;font-weight:800;">🔘 Tugma</div><div style="width:56px;height:26px;background:#7c3aed;border-radius:99px;color:#fff;font-size:0.8rem;font-weight:900;display:flex;align-items:center;justify-content:center;">2 cm</div><strong>2 cm (20 mm)</strong></div>
+          <div style="display:flex;align-items:center;gap:12px;"><div style="width:140px;font-weight:800;">🧽 O‘chirg‘ich</div><div style="width:112px;height:28px;background:#ec4899;border-radius:8px;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;">4 cm</div><strong>4 cm (40 mm)</strong></div>
+          <div style="display:flex;align-items:center;gap:12px;"><div style="width:140px;font-weight:800;">🔑 Kalit</div><div style="width:168px;height:28px;background:#eab308;border-radius:8px;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;">6 cm</div><strong>6 cm (60 mm)</strong></div>
+          <div style="display:flex;align-items:center;gap:12px;"><div style="width:140px;font-weight:800;">✏️ Qalam</div><div style="width:448px;max-width:72%;height:28px;background:#2563eb;border-radius:8px;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;">16 cm</div><strong>16 cm (160 mm)</strong></div>
+        </div>
+      </div>`;
+  } else if (zoomLevelIdx === 2) {
+    // dm stage
+    stageHtml = `
+      <div class="zoom-stage">
+        <div style="font-weight:800;color:#059669;margin-bottom:14px;">📐 Detsimetr (1 dm = 10 cm) — Qulay o‘rta birlik:</div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div>
+            <div style="font-weight:800;margin-bottom:4px;">🟢 1 dm o‘lchov tasmasi (10 cm)</div>
+            <div style="width:33%;min-width:140px;height:34px;background:#10b981;border-radius:10px;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;">1 dm = 10 cm</div>
+          </div>
+          <div>
+            <div style="font-weight:800;margin-bottom:4px;">🖐️ Bolaning qarichi (≈ 1.5 dm = 15 cm)</div>
+            <div style="width:50%;min-width:190px;height:34px;background:#f59e0b;border-radius:10px;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;">1.5 dm = 15 cm</div>
+          </div>
+          <div>
+            <div style="font-weight:800;margin-bottom:4px;">📓 Matematika daftari bo‘yi (2 dm = 20 cm)</div>
+            <div style="width:66%;min-width:240px;height:34px;background:#2563eb;border-radius:10px;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;">2 dm = 20 cm</div>
+          </div>
+          <div>
+            <div style="font-weight:800;margin-bottom:4px;">📏 Katta maktab chizg‘ichi (3 dm = 30 cm)</div>
+            <div style="width:100%;height:34px;background:#7c3aed;border-radius:10px;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;">3 dm = 30 cm</div>
+          </div>
+        </div>
+      </div>`;
+  } else if (zoomLevelIdx === 3) {
+    // m stage - proportional silhouettes
+    const mItems = [
+      { name:'1 m tayoq', m:1, h:24, c:'#10b981', icon:'📏' },
+      { name:'3-sinf o‘quvchisi', m:1.3, h:32, c:'#2563eb', icon:'🧒' },
+      { name:'Sinf eshigi', m:2, h:48, c:'#7c3aed', icon:'🚪' },
+      { name:'Sinf doskasi', m:3, h:72, c:'#0284c7', icon:'🟩' },
+      { name:'Jirafa', m:5, h:120, c:'#f59e0b', icon:'🦒' },
+      { name:'Maktab avtobusi', m:10, h:210, c:'#ef4444', icon:'🚌' }
+    ];
+    stageHtml = `
+      <div class="zoom-stage">
+        <div style="font-weight:800;color:var(--blue-dark);margin-bottom:10px;">🚪 Metr (1 m = 10 dm = 100 cm) — Aniq proporsional balandlik va uzunliklar:</div>
+        <div style="display:flex;align-items:flex-end;justify-content:space-around;gap:12px;min-height:250px;padding-top:20px;flex-wrap:wrap;">
+          ${mItems.map(it => `
+            <div style="display:flex;flex-direction:column;align-items:center;min-width:95px;">
+              <div style="font-weight:900;color:${it.c};margin-bottom:4px;">${it.m} m</div>
+              <div style="width:66px;height:${it.h}px;background:${it.c};border-radius:12px 12px 4px 4px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;color:#fff;box-shadow:0 6px 14px rgba(0,0,0,0.14);">${it.icon}</div>
+              <div style="font-weight:800;font-size:0.84rem;text-align:center;margin-top:6px;">${it.name}</div>
+            </div>`).join('')}
+        </div>
+      </div>`;
+  } else {
+    // km stage - 10 football fields + speed animation
+    stageHtml = `
+      <div class="zoom-stage">
+        <div style="font-weight:800;color:var(--purple);margin-bottom:10px;">🏟️ 1 Kilometr = 1000 metr = <strong>10 ta futbol maydoni</strong> ketma-ket!</div>
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:14px;">
+          ${Array.from({length:10},(_,i)=>`<div style="background:#16a34a;color:#fff;border:2px solid #fff;border-radius:10px;padding:8px 4px;text-align:center;font-weight:800;font-size:0.82rem;box-shadow:0 3px 8px rgba(0,0,0,0.12);">⚽ ${i+1}-maydon<br>100 m</div>`).join('')}
+        </div>
+        <div class="km-track">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <strong>⏱️ 1 km masofani qancha vaqtda bosib o‘tamiz?</strong>
+            <button class="btn btn-sm btn-warning" onclick="runKmAnimation()">▶️ Yurishni sinash</button>
+          </div>
+          <div class="km-lane"><span style="width:150px;font-size:0.85rem;">🚶 Piyoda (~15 daq)</span><div style="flex:1;position:relative;height:30px;"><span id="kmWalk" class="km-runner" style="left:0%;">🚶</span></div></div>
+          <div class="km-lane"><span style="width:150px;font-size:0.85rem;">🚲 Velosiped (~4 daq)</span><div style="flex:1;position:relative;height:30px;"><span id="kmBike" class="km-runner" style="left:0%;">🚲</span></div></div>
+          <div class="km-lane" style="border:none;"><span style="width:150px;font-size:0.85rem;">🚗 Mashina (~1 daq)</span><div style="flex:1;position:relative;height:30px;"><span id="kmCar" class="km-runner" style="left:0%;">🚗</span></div></div>
+        </div>
+      </div>`;
+  }
+
+  box.innerHTML = `
+    <h3 style="margin-bottom:10px;">🔎 Sehrli Lupa va Masshtab (Zoom): 1 mm → 1 km</h3>
+    <div class="zoom-controls">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        ${units.map((u,i)=>`<button class="btn btn-sm ${i===zoomLevelIdx?'btn-primary':'btn-light'}" onclick="zoomLevelIdx=${i};renderImagineZoom(document.getElementById('imagineContent'))">${u}</button>`).join('')}
+      </div>
+      <div style="flex:1;min-width:180px;display:flex;align-items:center;gap:10px;">
+        <span style="font-weight:800;font-size:0.9rem;">Masshtab:</span>
+        <input type="range" min="0" max="4" step="1" value="${zoomLevelIdx}" style="flex:1;accent-color:var(--purple);" oninput="zoomLevelIdx=parseInt(this.value,10);renderImagineZoom(document.getElementById('imagineContent'))">
+        <span class="game-badge">${labels[zoomLevelIdx]}</span>
+      </div>
+    </div>
+    ${stageHtml}`;
+}
+
+function runKmAnimation() {
+  stopActiveTimers();
+  let t = 0;
+  const timer = setInterval(() => {
+    t += 2;
+    const car = document.getElementById('kmCar'), bike = document.getElementById('kmBike'), walk = document.getElementById('kmWalk');
+    if (!car) return stopActiveTimers();
+    car.style.left = Math.min(88, t * 2.2) + '%';
+    bike.style.left = Math.min(88, t * 0.9) + '%';
+    walk.style.left = Math.min(88, t * 0.35) + '%';
+    if (t >= 260) stopActiveTimers();
+  }, 60);
+  activeTimers.push(timer);
+}
+
+/* 2. BIRLIK QANDAY HOSIL BO‘LADI? */
+const BUILD_MODES = [
+  { title: '10 mm = 1 cm', addLbl: '+1 mm qo‘shish', small: 'mm', big: '1 cm', stepVal: 1, color: '#ef4444', bigColor: '#f59e0b', w: 34, h: 34, desc: '10 ta kichik qizil millimetr birlashib 1 ta santimetr tayoqchasiga aylanadi!' },
+  { title: '10 cm = 1 dm', addLbl: '+1 cm qo‘shish', small: 'cm', big: '1 dm', stepVal: 1, color: '#f59e0b', bigColor: '#10b981', w: 48, h: 40, desc: '10 ta santimetr kubigi birlashib 1 ta yashil detsimetr tasmasini hosil qiladi!' },
+  { title: '10 dm = 1 m', addLbl: '+1 dm qo‘shish', small: 'dm', big: '1 m', stepVal: 1, color: '#10b981', bigColor: '#2563eb', w: 66, h: 42, desc: '10 ta detsimetr tasmasi ulanib 1 ta ko‘k metr ruletkasiga aylanadi!' },
+  { title: '1000 m = 1 km', addLbl: '+100 m (1 stadion) qo‘shish', small: '100 m', big: '1 km', stepVal: 100, color: '#2563eb', bigColor: '#7c3aed', w: 84, h: 46, desc: '10 ta futbol maydoni (10 × 100 m) ketma-ket ulanib 1 kilometr yo‘l hosil qiladi!' }
+];
+
+function renderImagineBuild(box) {
+  const m = BUILD_MODES[buildModeIdx];
+  const merged = buildCount >= 10;
+  box.innerHTML = `
+    <h3 style="margin-bottom:8px;">🧱 Birlik qanday hosil bo‘ladi?</h3>
+    <p style="color:var(--muted);margin-bottom:12px;">${m.desc}</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+      ${BUILD_MODES.map((bm,i)=>`<button class="btn btn-sm ${i===buildModeIdx?'btn-primary':'btn-light'}" onclick="buildModeIdx=${i};buildCount=0;renderImagineBuild(document.getElementById('imagineContent'))">${bm.title}</button>`).join('')}
+    </div>
+    <div class="unit-blocks-wrap">
+      ${merged
+        ? `<div class="merged-banner" style="background:${m.bigColor};">✨ 10 ta ${m.small} birlashdi → <strong>${m.big}</strong> hosil bo‘ldi! 🎉</div>`
+        : (buildCount === 0
+            ? `<span style="color:#94a3b8;font-weight:800;">Pastdagi «${m.addLbl}» tugmasini bosing (0 / 10)</span>`
+            : Array.from({length:buildCount},(_,i)=>`<div class="unit-block-item" style="width:${m.w}px;height:${m.h}px;background:${m.color};font-size:0.82rem;">${buildModeIdx===3?'⚽ 100m':(i+1)+' '+m.small}</div>`).join(''))
+      }
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;">
+      <button class="btn btn-success" ${merged?'disabled style="opacity:0.5"':''} onclick="addBuildBlock()">➕ ${m.addLbl}</button>
+      <button class="btn btn-warning" onclick="buildCount=10;playWinSound();renderImagineBuild(document.getElementById('imagineContent'))">⚡ Hammasini to‘ldirish</button>
+      <button class="btn btn-light" onclick="buildCount=0;renderImagineBuild(document.getElementById('imagineContent'))">🗑️ Tozalash</button>
+      <span class="stat-chip" style="padding:8px 14px;">Jami: <strong>${buildCount * m.stepVal} ${buildModeIdx===3?'m':m.small}</strong> (${buildCount}/10)</span>
+    </div>`;
+}
+function addBuildBlock() {
+  if (buildCount < 10) {
+    buildCount++;
+    if (buildCount === 10) playWinSound(); else playCorrectSound();
+    renderImagineBuild(document.getElementById('imagineContent'));
+  }
+}
+
+/* 3. MENING TANA CHIZG‘ICHIM */
+const BODY_PARTS = [
+  { id:'nail', title:'💅 Tirnoq qalinligi ≈ 1 mm', unit:'1 mm', desc:'Barmoq tirnog‘ingizning qalinligi taxminan 1 millimetrga teng. Millimetr shunchalik kichkina!', task:'Hozir o‘z tirnog‘ingiz chetiga qarang — mana shu 1 mm!' },
+  { id:'finger', title:'👆 Ko‘rsatkich barmoq eni ≈ 1 cm', unit:'1 cm', desc:'3-sinf o‘quvchisining ko‘rsatkich barmog‘i eni taxminan 1 santimetr (10 mm) ga teng.', task:'Hozir ko‘rsatkich barmog‘ingizni daftar ustiga qo‘ying: u aynan 2 ta katakni (1 cm) qoplaydi!' },
+  { id:'palm', title:'🖐️ Kaft eni ≈ 1 dm | Qarich ≈ 15 cm', unit:'1 dm (10 cm)', desc:'Kaftingiz eni 8–10 cm (deyarli 1 dm), bosh barmoqdan jimjiloqqacha bo‘lgan qarich esa ≈ 15 cm!', task:'Hozir o‘z qarichingiz bilan partangiz uzunligini o‘lchab ko‘ring!' },
+  { id:'step', title:'🚶 Keng bir qadam / qo‘l ≈ 1 m', unit:'1 m (100 cm)', desc:'Keng bir qadam yoki yelkadan qarama-qarshi qo‘l uchigacha bo‘lgan masofa taxminan 1 metrga teng.', task:'Hozir o‘rningizdan turib 1 ta keng qadam tashlang — bu taxminan 1 metr!' },
+  { id:'height', title:'🧒 3-sinf o‘quvchisi bo‘yi ≈ 1 m 30 cm', unit:'1 m 30 cm', desc:'9–10 yoshli 3-sinf o‘quvchisining bo‘yi odatda 1 m 30 cm (130 cm) atrofida bo‘ladi.', task:'Sinf eshigi 2 m balandlikda. Demak, eshik sizdan taxminan 70 cm balandroq!' }
+];
+let activeBodyId = 'finger';
+
+function renderImagineBody(box) {
+  const part = BODY_PARTS.find(p => p.id === activeBodyId) || BODY_PARTS[1];
+  box.innerHTML = `
+    <h3 style="margin-bottom:8px;">🧒 Mening tana chizg‘ichim — Chizg‘ichsiz chamalash!</h3>
+    <p style="color:var(--muted);margin-bottom:14px;">Rasmdagi rangli nuqtalarni yoki pastdagi tugmalarni bosib, o‘z tanangiz orqali uzunliklarni bilib oling!</p>
+    <div class="body-layout">
+      <div style="background:#eff6ff;border-radius:20px;padding:14px;text-align:center;border:2px solid var(--blue-light);">
+        <svg viewBox="0 0 240 310" width="230" height="295">
+          <!-- Kid silhouette -->
+          <circle cx="120" cy="48" r="28" fill="#fde68a" stroke="#1e293b" stroke-width="3"/>
+          <circle cx="110" cy="44" r="3" fill="#1e293b"/><circle cx="130" cy="44" r="3" fill="#1e293b"/>
+          <path d="M110 58 Q120 66 130 58" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+          <rect x="88" y="80" width="64" height="92" rx="18" fill="#3b82f6" stroke="#1e293b" stroke-width="3"/>
+          <!-- Arms -->
+          <line x1="88" y1="95" x2="36" y2="128" stroke="#fde68a" stroke-width="16" stroke-linecap="round"/>
+          <line x1="152" y1="95" x2="204" y2="128" stroke="#fde68a" stroke-width="16" stroke-linecap="round"/>
+          <!-- Legs -->
+          <line x1="104" y1="172" x2="94" y2="270" stroke="#1e293b" stroke-width="18" stroke-linecap="round"/>
+          <line x1="136" y1="172" x2="146" y2="270" stroke="#1e293b" stroke-width="18" stroke-linecap="round"/>
+          <!-- Interactive Hotspots -->
+          <g class="hotspot-dot" onclick="activeBodyId='nail';renderImagineBody(document.getElementById('imagineContent'))">
+            <circle cx="32" cy="130" r="14" fill="#ef4444" stroke="#fff" stroke-width="3"/><text x="32" y="135" fill="#fff" font-size="11" font-weight="900" text-anchor="middle">mm</text>
+          </g>
+          <g class="hotspot-dot" onclick="activeBodyId='finger';renderImagineBody(document.getElementById('imagineContent'))">
+            <circle cx="206" cy="130" r="15" fill="#f59e0b" stroke="#fff" stroke-width="3"/><text x="206" y="135" fill="#fff" font-size="11" font-weight="900" text-anchor="middle">cm</text>
+          </g>
+          <g class="hotspot-dot" onclick="activeBodyId='palm';renderImagineBody(document.getElementById('imagineContent'))">
+            <circle cx="176" cy="112" r="15" fill="#10b981" stroke="#fff" stroke-width="3"/><text x="176" y="117" fill="#fff" font-size="11" font-weight="900" text-anchor="middle">dm</text>
+          </g>
+          <g class="hotspot-dot" onclick="activeBodyId='step';renderImagineBody(document.getElementById('imagineContent'))">
+            <circle cx="120" cy="255" r="16" fill="#7c3aed" stroke="#fff" stroke-width="3"/><text x="120" y="260" fill="#fff" font-size="11" font-weight="900" text-anchor="middle">1 m</text>
+          </g>
+          <g class="hotspot-dot" onclick="activeBodyId='height';renderImagineBody(document.getElementById('imagineContent'))">
+            <circle cx="120" cy="126" r="16" fill="#2563eb" stroke="#fff" stroke-width="3"/><text x="120" y="131" fill="#fff" font-size="10" font-weight="900" text-anchor="middle">Bo‘y</text>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">
+          ${BODY_PARTS.map(p=>`<button class="btn btn-sm ${p.id===activeBodyId?'btn-primary':'btn-light'}" onclick="activeBodyId='${p.id}';renderImagineBody(document.getElementById('imagineContent'))">${p.unit}</button>`).join('')}
+        </div>
+        <div style="background:#f8fafc;border-left:6px solid var(--blue);padding:18px;border-radius:16px;margin-bottom:12px;">
+          <h3 style="color:var(--blue-dark);margin-bottom:6px;">${part.title}</h3>
+          <p style="font-size:1.05rem;">${part.desc}</p>
+        </div>
+        <div style="background:var(--green-light);border:2px solid var(--green);padding:16px;border-radius:16px;color:#065f46;font-weight:800;">
+          ✋ Hozir o‘zingizda sinab ko‘ring!<br><span style="font-weight:700;">${part.task}</span>
+        </div>
+      </div>
+    </div>`;
+}
+
+/* 4. YONMA-YON TAQQOSLASH SAHNASI */
+const COMPARE_OBJECTS = [
+  { id:'chumoli', name:'Chumoli', mm:5, icon:'🐜', c:'#334155' },
+  { id:'tugma', name:'Tugma', mm:20, icon:'🔘', c:'#7c3aed' },
+  { id:'ochirgich', name:'O‘chirg‘ich', mm:40, icon:'🧽', c:'#ec4899' },
+  { id:'qalam', name:'Qalam', mm:160, icon:'✏️', c:'#f59e0b' },
+  { id:'daftar', name:'Daftar bo‘yi', mm:200, icon:'📓', c:'#2563eb' },
+  { id:'parta', name:'Parta eni', mm:700, icon:'🪑', c:'#0284c7' },
+  { id:'oquvchi', name:'3-sinf o‘quvchisi', mm:1300, icon:'🧒', c:'#10b981' },
+  { id:'eshik', name:'Sinf eshigi', mm:2000, icon:'🚪', c:'#8b5cf6' },
+  { id:'doska', name:'Sinf doskasi', mm:3000, icon:'🟩', c:'#059669' },
+  { id:'jirafa', name:'Jirafa', mm:5000, icon:'🦒', c:'#d97706' },
+  { id:'daraxt', name:'Katta daraxt', mm:10000, icon:'🌳', c:'#15803d' }
+];
+let cmpLeftId = 'qalam', cmpRightId = 'eshik';
+
+function formatReadableMM(mm) {
+  if (mm >= 1000) {
+    const m = Math.floor(mm / 1000), cm = Math.round((mm % 1000) / 10);
+    return cm > 0 ? `${m} m ${cm} cm` : `${m} m`;
+  }
+  if (mm >= 100) return `${mm / 10} cm (${mm / 100} dm)`;
+  if (mm >= 10) return `${mm / 10} cm (${mm} mm)`;
+  return `${mm} mm`;
+}
+
+function renderImagineCompare(box) {
+  const a = COMPARE_OBJECTS.find(x => x.id === cmpLeftId) || COMPARE_OBJECTS[3];
+  const b = COMPARE_OBJECTS.find(x => x.id === cmpRightId) || COMPARE_OBJECTS[7];
+  const maxMM = Math.max(a.mm, b.mm);
+  const hA = Math.max(24, Math.round((a.mm / maxMM) * 195));
+  const hB = Math.max(24, Math.round((b.mm / maxMM) * 195));
+  const big = a.mm >= b.mm ? a : b, small = a.mm >= b.mm ? b : a;
+  const ratio = (big.mm / small.mm);
+  const ratioTxt = Number.isInteger(ratio) ? ratio : ratio.toFixed(1);
+  const diffMM = big.mm - small.mm;
+
+  box.innerHTML = `
+    <h3 style="margin-bottom:10px;">⚖️ Yonma-yon proporsional taqqoslash sahnasi</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;">
+      <div>
+        <label style="font-weight:800;">1-predmet:</label>
+        <select class="input-lg" style="width:100%;margin-top:4px;" onchange="cmpLeftId=this.value;renderImagineCompare(document.getElementById('imagineContent'))">
+          ${COMPARE_OBJECTS.map(o=>`<option value="${o.id}" ${o.id===a.id?'selected':''}>${o.icon} ${o.name} (${formatReadableMM(o.mm)})</option>`).join('')}
+        </select>
+      </div>
+      <div>
+        <label style="font-weight:800;">2-predmet:</label>
+        <select class="input-lg" style="width:100%;margin-top:4px;" onchange="cmpRightId=this.value;renderImagineCompare(document.getElementById('imagineContent'))">
+          ${COMPARE_OBJECTS.map(o=>`<option value="${o.id}" ${o.id===b.id?'selected':''}>${o.icon} ${o.name} (${formatReadableMM(o.mm)})</option>`).join('')}
+        </select>
+      </div>
+    </div>
+
+    <div class="compare-stage">
+      <div class="compare-col">
+        <div style="font-weight:900;color:${a.c};margin-bottom:6px;">${formatReadableMM(a.mm)}</div>
+        <div class="compare-bar" style="height:${hA}px;background:${a.c};">${a.icon}</div>
+        <div style="font-weight:900;margin-top:8px;">${a.name}</div>
+      </div>
+      <div class="compare-col">
+        <div style="font-weight:900;color:${b.c};margin-bottom:6px;">${formatReadableMM(b.mm)}</div>
+        <div class="compare-bar" style="height:${hB}px;background:${b.c};">${b.icon}</div>
+        <div style="font-weight:900;margin-top:8px;">${b.name}</div>
+      </div>
+    </div>
+
+    <div style="background:var(--purple-light);border:2px solid var(--purple);border-radius:16px;padding:16px;text-align:center;font-weight:800;font-size:1.08rem;color:#4c1d95;">
+      ${a.mm === b.mm
+        ? `⚖️ Ikkala predmet bir xil uzunlikda: <strong>${formatReadableMM(a.mm)}</strong>!`
+        : `📊 <strong>${big.name}</strong> ${small.name.toLowerCase()}dan <strong>${ratioTxt} marta</strong> katta/uzun! (Farqi: <strong>${formatReadableMM(diffMM)}</strong>)`}
+    </div>`;
+}
+
+/* 5. KO‘Z BILAN CHAMALA! (MINI-GAME) */
+const GUESS_ITEMS = [
+  { icon:'✏️', name:'Oddiy qalamning uzunligi', ans:'16 cm', opts:[
+    { t:'16 mm', funny:'16 mm — bu atigi bitta tirnoqdek! Bunday qalamni qo‘lda ushlab bo‘lmasdi 😄' },
+    { t:'16 cm', funny:'' },
+    { t:'16 m', funny:'16 m — bu 5 qavatli uydan ham baland! Bunday qalam sinfxonaga sig‘masdi 😂' },
+    { t:'16 km', funny:'16 km — bu butun bir shahar uzunligidek qalam bo‘lardi! 🤯' }
+  ]},
+  { icon:'🚪', name:'Sinf eshigining balandligi', ans:'2 m', opts:[
+    { t:'2 mm', funny:'2 mm — bu faqat chumoli kiradigan teshikcha bo‘lardi! 🐜' },
+    { t:'2 cm', funny:'2 cm — bu tugmadek eshik bo‘lardi! 😄' },
+    { t:'2 m', funny:'' },
+    { t:'2 km', funny:'2 km balandlikdagi eshik bulutlargacha yetardi! ☁️' }
+  ]},
+  { icon:'🐜', name:'Chumolining uzunligi', ans:'5 mm', opts:[
+    { t:'5 mm', funny:'' },
+    { t:'5 cm', funny:'5 cm chumoli o‘chirg‘ichdek ulkan bo‘lardi! 😲' },
+    { t:'5 dm', funny:'5 dm (yarim metr) chumoli kuchukchadek katta bo‘lardi! 🐶' },
+    { t:'5 m', funny:'5 m chumoli jirafa bilan teng bo‘lardi! 🦒' }
+  ]},
+  { icon:'🚌', name:'Maktab avtobusining uzunligi', ans:'10 m', opts:[
+    { t:'10 mm', funny:'10 mm (1 cm) avtobus barmog‘ingiz uchiga sig‘ib ketardi! 😄' },
+    { t:'10 cm', funny:'10 cm avtobus o‘yinchoq mashinadek bo‘lardi! 🧸' },
+    { t:'10 m', funny:'' },
+    { t:'10 km', funny:'10 km avtobus butun tuman ko‘chasini to‘sib qo‘yardi! 😂' }
+  ]},
+  { icon:'📓', name:'Matematika daftarining bo‘yi', ans:'2 dm', opts:[
+    { t:'2 mm', funny:'2 mm daftarga bitta harf ham yozib bo‘lmasdi! 🔎' },
+    { t:'2 cm', funny:'2 cm daftar tugmadek kichkina bo‘lardi! 😄' },
+    { t:'2 dm', funny:'' },
+    { t:'2 m', funny:'2 m daftar sinf eshigidek ulkan bo‘lardi! 🚪' }
+  ]}
+];
+let guessIdx = 0;
+
+function renderImagineGuess(box) {
+  const it = GUESS_ITEMS[guessIdx % GUESS_ITEMS.length];
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h3>🎯 Ko‘z bilan chamala!</h3>
+      <span class="game-badge">Topshiriq ${(guessIdx % GUESS_ITEMS.length)+1} / ${GUESS_ITEMS.length}</span>
+    </div>
+    <div style="text-align:center;padding:12px;">
+      <div style="font-size:4.2rem;">${it.icon}</div>
+      <h3 style="font-size:1.35rem;margin-top:6px;">«${it.name}» taxminan qancha bo‘ladi?</h3>
+    </div>
+    <div class="choices-grid" id="guessOpts">
+      ${shuffle(it.opts).map(o=>`<button class="choice-btn" onclick="checkImagineGuess(this,'${o.t}','${o.funny.replace(/'/g,"\\'")}')">${o.t}</button>`).join('')}
+    </div>
+    <div id="guessFb" class="feedback-box"></div>
+    <div id="guessNext" style="margin-top:12px;display:none;">
+      <button class="btn btn-primary" onclick="guessIdx++;renderImagineGuess(document.getElementById('imagineContent'))">Keyingi predmet ➡️</button>
+    </div>`;
+}
+function checkImagineGuess(btn, chosen, funny) {
+  const it = GUESS_ITEMS[guessIdx % GUESS_ITEMS.length], fb = document.getElementById('guessFb');
+  if (chosen === it.ans) {
+    recordAnswer('uzunlik', true, 12);
+    btn.classList.add('correct');
+    document.querySelectorAll('#guessOpts button').forEach(b=>b.disabled=true);
+    fb.className = 'feedback-box show ok';
+    fb.innerHTML = `✅ <strong>Ofarin! Aynan shunday: ${it.ans}!</strong> Siz uzunlikni juda yaxshi tasavvur qilyapsiz!`;
+    document.getElementById('guessNext').style.display = 'block';
+  } else {
+    recordAnswer('uzunlik', false, 0);
+    btn.classList.add('wrong'); btn.disabled = true;
+    fb.className = 'feedback-box show err';
+    fb.innerHTML = `😄 <strong>Tasavvur qilib ko‘ring:</strong> ${funny}`;
+  }
+}
+
+/* INIT */
+loadState();
+updateTopUI();
+</script>
+</body>
+</html>
